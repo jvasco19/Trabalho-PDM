@@ -5,7 +5,7 @@
     android:background="@color/sz_background"
     android:orientation="vertical"
     android:padding="20dp">
-
+    
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="48dp">
@@ -28,4 +28,37 @@
             android:textSize="18sp"
             android:textStyle="bold" />
     </FrameLayout>
+
+    <EditText
+        android:id="@+id/etBarcode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint="@string/hint_barcode"
+        android:inputType="number"
+        android:maxLength="14" />
+
+    <Button
+        android:id="@+id/btnSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/action_search" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/sz_text"
+        android:textIsSelectable="true"
+        android:textSize="16sp" />
 </LinearLayout>
