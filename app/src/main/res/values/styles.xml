@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Título grande dos ecrãs ("Despensa", "Receitas"...) -->
+    <style name="SzScreenTitle">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sz_text</item>
+    </style>
+</resources>

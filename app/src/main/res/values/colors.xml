@@ -2,4 +2,16 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- SobraZero -->
+    <color name="sz_green_dark">#14553A</color>
+    <color name="sz_green_light">#DDEBDF</color>
+    <color name="sz_lime">#D4EE6B</color>
+    <color name="sz_background">#F0F0EA</color>
+    <color name="sz_surface">#FFFFFF</color>
+    <color name="sz_text">#17221C</color>
+    <color name="sz_text_secondary">#5F6B64</color>
+    <color name="sz_red">#B3261E</color>
+    <color name="sz_red_light">#FBE1DD</color>
+    <color name="sz_amber_light">#FCEFC7</color>
 </resources>
