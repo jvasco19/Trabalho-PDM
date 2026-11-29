@@ -1,4 +1,4 @@
-package io.github.jvasco19.sobrazero
+package com.example.sobrazero
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

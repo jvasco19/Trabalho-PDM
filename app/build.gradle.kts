@@ -1,16 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.google.services)
 }
 
 android {
-    namespace = "io.github.jvasco19.sobrazero"
+    namespace = "com.example.sobrazero"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "io.github.jvasco19.sobrazero"
+        applicationId = "com.example.sobrazero"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
@@ -58,7 +59,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
-    // Retrofit (API)
+    // Retrofit (Open Food Facts)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
 
@@ -70,6 +71,11 @@ dependencies {
 
     // WorkManager (notificações de validade)
     implementation(libs.androidx.work.runtime.ktx)
+
+    // Firebase (contas e receitas)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
 
     // Testes
     testImplementation(libs.junit)

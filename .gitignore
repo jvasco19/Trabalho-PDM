@@ -1,6 +1,7 @@
 # ---------- Android / Gradle ----------
 *.iml
 .gradle
+.kotlin
 .idea/
 .DS_Store
 /build
@@ -8,10 +9,6 @@
 .externalNativeBuild
 .cxx
 local.properties
-.kotlin
 
-# ---------- API (Python) ----------
-api/.env
-api/.venv/
-__pycache__/
-*.pyc
+# ---------- Firebase ----------
+app/google-services.json

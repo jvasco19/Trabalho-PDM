@@ -1,4 +1,4 @@
-package io.github.jvasco19.sobrazero
+package com.example.sobrazero
 
 import org.junit.Test
 
