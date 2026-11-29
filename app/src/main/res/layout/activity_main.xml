@@ -1,58 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TEMPORÁRIO (ecrã de demonstração) -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Zona onde aparecem os ecras -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/navHost"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph" />
 
-        <TextView
+    <!-- Barra de navegação -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/navPill"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pesquisa na Open Food Facts"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_height="72dp"
+            android:background="@drawable/bg_nav_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="6dp">
 
-        <EditText
-            android:id="@+id/etBarcode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Código de barras"
-            android:imeOptions="actionSearch"
-            android:inputType="number"
-            android:maxLength="14" />
+            <LinearLayout
+                android:id="@+id/navHome"
+                style="@style/SzNavItem"
+                android:contentDescription="@string/screen_home">
 
-        <Button
-            android:id="@+id/btnSearch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Pesquisar" />
+                <ImageView
+                    style="@style/SzNavIcon"
+                    android:src="@drawable/ic_home" />
 
-        <ProgressBar
-            android:id="@+id/progress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:visibility="gone" />
+                <TextView
+                    android:id="@+id/navHomeLabel"
+                    style="@style/SzNavLabel"
+                    android:text="@string/screen_home" />
+            </LinearLayout>
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="16dp"
-            android:layout_weight="1">
+            <!-- Espaço fixo entre itens -->
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="0dp" />
 
-            <TextView
-                android:id="@+id/tvResult"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textIsSelectable="true"
-                android:textSize="16sp" />
-        </ScrollView>
+            <LinearLayout
+                android:id="@+id/navPantry"
+                style="@style/SzNavItem"
+                android:contentDescription="@string/screen_pantry">
+
+                <ImageView
+                    style="@style/SzNavIcon"
+                    android:src="@drawable/ic_pantry" />
+
+                <TextView
+                    android:id="@+id/navPantryLabel"
+                    style="@style/SzNavLabel"
+                    android:text="@string/screen_pantry" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="0dp" />
+
+            <LinearLayout
+                android:id="@+id/navRecipes"
+                style="@style/SzNavItem"
+                android:contentDescription="@string/screen_recipes">
+
+                <ImageView
+                    style="@style/SzNavIcon"
+                    android:src="@drawable/ic_recipes" />
+
+                <TextView
+                    android:id="@+id/navRecipesLabel"
+                    style="@style/SzNavLabel"
+                    android:text="@string/screen_recipes" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Botão para adicionar produto -->
+        <ImageButton
+            android:id="@+id/btnAdd"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_add_button"
+            android:contentDescription="@string/screen_add_product"
+            android:src="@drawable/ic_add"
+            app:tint="@color/sz_surface" />
     </LinearLayout>
-</FrameLayout>
+</LinearLayout>

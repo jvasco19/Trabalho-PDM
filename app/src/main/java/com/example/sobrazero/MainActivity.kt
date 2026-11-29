@@ -1,103 +1,125 @@
 package com.example.sobrazero
 
 import android.os.Bundle
-import android.view.View
-import android.view.inputmethod.EditorInfo
+import android.transition.AutoTransition
+import android.transition.TransitionManager
+import android.transition.TransitionSet
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.sobrazero.data.model.Product
-import com.example.sobrazero.data.repository.ProductResult
-import com.example.sobrazero.data.repository.ProductStatus
+import androidx.core.view.isVisible
+import androidx.navigation.NavController
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.NavHostFragment
 import com.example.sobrazero.databinding.ActivityMainBinding
-import com.example.sobrazero.ui.product.ProductLookupViewModel
 
-/** TEMPORÁRIO: demonstração da pesquisa de produtos. */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private val viewModel: ProductLookupViewModel by viewModels()
+    private lateinit var navController: NavController
+
+    // Ecrãs principais (onde a barra de navegação deve aparecer)
+    private val mainScreens = setOf(
+        R.id.homeFragment,
+        R.id.pantryFragment,
+        R.id.recipesFragment
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Espaço para a barra de estado e a barra de navegação
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
 
-        // Botão Pesquisar
-        binding.btnSearch.setOnClickListener {
-            search()
+        val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
+        navController = navHost.navController
+
+        binding.navHome.setOnClickListener {
+            openTab(R.id.homeFragment)
         }
 
-        // Lupa do teclado
-        binding.etBarcode.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                search()
-                true
+        binding.navPantry.setOnClickListener {
+            openTab(R.id.pantryFragment)
+        }
+
+        binding.navRecipes.setOnClickListener {
+            openTab(R.id.recipesFragment)
+        }
+
+        binding.btnAdd.setOnClickListener {
+            openAddProduct()
+        }
+
+        // Sempre que o ecrã muda, atualiza a barra
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            if (destination.id in mainScreens) {
+                showBar()
+                selectTab(destination.id)
             } else {
-                false
+                hideBar()
             }
         }
+    }
 
-        // Sempre que isLoading muda: mostrar ou esconder a rodinha
-        viewModel.isLoading.observe(this) { loading ->
-            if (loading) {
-                binding.progress.visibility = View.VISIBLE
-            } else {
-                binding.progress.visibility = View.GONE
+    private fun openTab(destinationId: Int) {
+        if (navController.currentDestination?.id == destinationId) return
+
+        val options = NavOptions.Builder()
+            .setPopUpTo(R.id.homeFragment, false, true)
+            .setRestoreState(true)
+            .setLaunchSingleTop(true)
+            .build()
+        navController.navigate(destinationId, null, options)
+    }
+
+    private fun openAddProduct() {
+        val options = NavOptions.Builder()
+            .setEnterAnim(R.anim.slide_up)
+            .setExitAnim(R.anim.stay)
+            .setPopEnterAnim(R.anim.stay)
+            .setPopExitAnim(R.anim.slide_down)
+            .build()
+        navController.navigate(R.id.addProductFragment, null, options)
+    }
+
+    // Marca o separador ativo
+    private fun selectTab(destinationId: Int) {
+        // Anima tudo o que muda na barra
+        val transition = AutoTransition()
+        transition.ordering = TransitionSet.ORDERING_TOGETHER
+        transition.duration = 150
+        TransitionManager.beginDelayedTransition(binding.bottomBar, transition)
+
+        binding.navHome.isSelected = destinationId == R.id.homeFragment
+        binding.navPantry.isSelected = destinationId == R.id.pantryFragment
+        binding.navRecipes.isSelected = destinationId == R.id.recipesFragment
+
+        binding.navHomeLabel.isVisible = binding.navHome.isSelected
+        binding.navPantryLabel.isVisible = binding.navPantry.isSelected
+        binding.navRecipesLabel.isVisible = binding.navRecipes.isSelected
+    }
+
+    private fun hideBar() {
+        binding.bottomBar.isVisible = false
+    }
+
+    private fun showBar() {
+        if (binding.bottomBar.isVisible) return
+
+        binding.bottomBar.postDelayed({
+            if (navController.currentDestination?.id in mainScreens) {
+                binding.bottomBar.alpha = 0f
+                binding.bottomBar.isVisible = true
+                binding.bottomBar.animate().alpha(1f).setDuration(150)
             }
-            binding.btnSearch.isEnabled = !loading
-        }
-
-        // Sempre que result muda, escrever o resultado
-        viewModel.result.observe(this) { result ->
-            binding.tvResult.text = resultText(result)
-        }
-    }
-
-    private fun search() {
-        val text = binding.etBarcode.text.toString()
-        if (!viewModel.isValidBarcode(text)) {
-            binding.etBarcode.error = "Código inválido (8 a 14 dígitos)"
-            return
-        }
-        viewModel.search(text)
-    }
-
-    private fun resultText(result: ProductResult?): String {
-        if (result == null) {
-            return "Escreve um código de barras e carrega em Pesquisar."
-        }
-        return when (result.status) {
-            ProductStatus.FOUND -> productText(result.product)
-            ProductStatus.NOT_FOUND -> "Produto não encontrado na Open Food Facts."
-            ProductStatus.TOO_MANY_REQUESTS -> "Demasiados pedidos. Tenta daqui a um minuto."
-            ProductStatus.NO_CONNECTION -> "Sem ligação à internet."
-            ProductStatus.ERROR -> "Ocorreu um erro. Tenta outra vez."
-        }
-    }
-
-    private fun productText(product: Product?): String {
-        if (product == null) {
-            return "Ocorreu um erro. Tenta outra vez."
-        }
-        var name = product.name
-        if (name.isEmpty()) {
-            name = "(sem nome)"
-        }
-        return "Código: ${product.code}\n" +
-                "Nome: $name\n" +
-                "Marca: ${product.brand ?: "-"}\n" +
-                "Quantidade: ${product.quantity ?: "-"}\n" +
-                "Ingrediente: ${product.ingredientKey ?: "(ainda não mapeado)"}"
+        }, 200)
     }
 }
