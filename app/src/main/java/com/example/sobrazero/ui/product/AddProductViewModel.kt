@@ -26,12 +26,44 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
     private val _expiryDate = MutableLiveData<Long?>(null)
     val expiryDate: LiveData<Long?> = _expiryDate
 
+    private val _itemToFill = MutableLiveData<PantryItem?>(null)
+    val itemToFill: LiveData<PantryItem?> = _itemToFill
+
     private val _saved = MutableLiveData(false)
     val saved: LiveData<Boolean> = _saved
+
+    private val _deleted = MutableLiveData(false)
+    val deleted: LiveData<Boolean> = _deleted
 
     // Ingrediente do ultimo produto encontrado
     private var foundIngredientKey: String? = null
 
+    private var editingItem: PantryItem? = null
+
+    // id do produto ja carregado
+    private var loadedId = 0L
+
+    fun load(id: Long){
+        if(loadedId == id)
+            return
+
+        loadedId = id
+        viewModelScope.launch {
+            val item = pantryRepository.getById(id)
+            if (item != null){
+                editingItem = item
+                foundIngredientKey = item.ingredientKey
+                _expiryDate.value = item.expiryDate
+                _itemToFill.value = item
+            }
+        }
+    }
+
+    fun clearItemToFill(){
+        _itemToFill.value = null
+    }
+
+    // pesquisa
     fun isValidBarcode(text: String): Boolean {
         val code = text.trim()
         if (code.length < 8 || code.length > 14)
@@ -62,10 +94,12 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
         _searchResult.value = null
     }
 
+    // validade
     fun setExpiryDate(date: LocalDate){
         _expiryDate.value = date.toEpochDay()
     }
 
+    // guardar
     // só se pode guardar o produto com os campos do nome e validade preenchidos
     fun canSave(name: String): Boolean {
         return name.isNotBlank() && _expiryDate.value != null && _isLoading.value != true
@@ -76,22 +110,50 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
         if (expiry == null || name.isBlank())
             return
 
-        val item = PantryItem(
-            userId = "",
-            name = name.trim(),
-            brand = textOrNull(brand),
-            quantity = textOrNull(quantity),
-            category = textOrNull(category),
-            barcode = textOrNull(barcode),
-            ingredientKey = foundIngredientKey,
-            expiryDate = expiry
-        )
+        val editing = editingItem
+        _isLoading.value = true
+        viewModelScope.launch {
+            if (editing == null) {
+                // produto novo
+                val item = PantryItem(
+                    userId = "",
+                    name = name.trim(),
+                    brand = textOrNull(brand),
+                    quantity = textOrNull(quantity),
+                    category = textOrNull(category),
+                    barcode = textOrNull(barcode),
+                    ingredientKey = foundIngredientKey,
+                    expiryDate = expiry
+                )
+                pantryRepository.add(item)
+            } else {
+                val changed = editing.copy(
+                    name = name.trim(),
+                    brand = textOrNull(brand),
+                    quantity = textOrNull(quantity),
+                    category = textOrNull(category),
+                    barcode = textOrNull(barcode),
+                    ingredientKey = foundIngredientKey,
+                    expiryDate = expiry
+                )
+                pantryRepository.update(changed)
+            }
+            _isLoading.value = false
+            _saved.value = true
+        }
+    }
+
+    // eliminar
+    fun delete() {
+        val editing = editingItem
+        if (editing == null)
+            return
 
         _isLoading.value = true
         viewModelScope.launch {
-            pantryRepository.add(item)
+            pantryRepository.delete(editing)
             _isLoading.value = false
-            _saved.value = true
+            _deleted.value = true
         }
     }
 

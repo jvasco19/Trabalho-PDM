@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.R
+import com.example.sobrazero.data.local.PantryItem
 import com.example.sobrazero.data.model.Product
 import com.example.sobrazero.data.repository.ProductResult
 import com.example.sobrazero.data.repository.ProductStatus
@@ -16,11 +17,12 @@ import com.example.sobrazero.databinding.FragmentAddProductBinding
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Ecrã Novo Produto */
+/** Ecrã Novo Produto / Editar produto */
 class AddProductFragment : Fragment(R.layout.fragment_add_product) {
 
     private val viewModel: AddProductViewModel by viewModels()
@@ -29,9 +31,26 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
 
     private val millisecondsPerDay = 24L * 60 * 60 * 1000
 
+    private var isEditing = false
+
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentAddProductBinding.bind(view)
+
+        var productId = 0L
+        val args = arguments
+        if (args != null) {
+            productId = args.getLong("productId", 0L)
+        }
+        isEditing = productId > 0
+
+        // Muda para o modo editar
+        if (isEditing) {
+            binding.tvTitle.text = getString(R.string.screen_edit_product)
+            binding.btnDelete.isVisible = true
+            viewModel.load(productId)
+        }
 
         val oldPicker = childFragmentManager.findFragmentByTag("datePicker")
         if (oldPicker is MaterialDatePicker<*>) {
@@ -70,11 +89,23 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             )
         }
 
+        binding.btnDelete.setOnClickListener {
+            confirmDelete(binding.etName.text.toString())
+        }
+
         // a pesquisar ou a guardar
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
             binding.progress.isVisible = loading
             binding.btnSearch.isEnabled = !loading
             updateSaveButton(binding)
+        }
+
+        // preencher os campos com o produto carregado para editar
+        viewModel.itemToFill.observe(viewLifecycleOwner) { item ->
+            if (item != null) {
+                fillFormFromPantry(binding, item)
+                viewModel.clearItemToFill()
+            }
         }
 
         // chegou um resultado, mostra-o e preenche os campos
@@ -92,10 +123,32 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
 
         viewModel.saved.observe(viewLifecycleOwner) { saved ->
             if (saved) {
-                Toast.makeText(requireContext(), R.string.msg_saved, Toast.LENGTH_SHORT).show()
+                if (isEditing){
+                    Toast.makeText(requireContext(), R.string.msg_updated, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(requireContext(), R.string.msg_saved, Toast.LENGTH_SHORT).show()
+                }
                 findNavController().popBackStack()
             }
         }
+
+        viewModel.deleted.observe(viewLifecycleOwner) { deleted ->
+            if(deleted) {
+                Toast.makeText(requireContext(), R.string.msg_deleted, Toast.LENGTH_SHORT).show()
+                findNavController().popBackStack()
+            }
+        }
+    }
+
+    private fun confirmDelete(name: String){
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.delete_title)
+            .setMessage(getString(R.string.delete_message, name))
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.action_delete) { _, _ ->
+                viewModel.delete()
+            }
+            .show()
     }
 
     private fun showSearchResult(binding: FragmentAddProductBinding, result: ProductResult) {
@@ -115,10 +168,20 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
         }
     }
 
+    // preencher campos a partir da pesquisa na API
     private fun fillForm(binding: FragmentAddProductBinding, product: Product) {
         binding.etName.setText(product.name)
         binding.etBrand.setText(product.brand ?: "")
         binding.etQuantity.setText(product.quantity ?: "")
+    }
+
+    // preencher campos a partir de um produto da despensa
+    private fun fillFormFromPantry(binding: FragmentAddProductBinding, item: PantryItem){
+        binding.etBarcode.setText(item.barcode ?: "")
+        binding.etName.setText(item.name)
+        binding.etBrand.setText(item.brand ?: "")
+        binding.etQuantity.setText(item.quantity ?: "")
+        binding.etCategory.setText(item.category ?: "")
     }
 
     private fun openCalendar() {

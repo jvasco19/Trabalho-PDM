@@ -15,9 +15,15 @@ import java.time.LocalDate
 private const val TYPE_HEADER = 0
 private const val TYPE_ITEM = 1
 
-/** Liga as linhas da despensa às views da lista */
-class PantryAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+/**
+ * Liga as linhas da despensa às views da lista
+ * onItemClick: o que fazer quando se toca num produto
+ * */
+class PantryAdapter(
+    private val onItemClick: (PantryItem) -> Unit
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
+    // as views de cada tipo de linha
     class HeaderHolder(val binding: ItemPantryHeaderBinding) : RecyclerView.ViewHolder(binding.root)
     class ItemHolder(val binding: ItemPantryBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -69,6 +75,10 @@ class PantryAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private fun bindItem(binding: ItemPantryBinding, item: PantryItem) {
         val context = binding.root.context
+
+        binding.root.setOnClickListener {
+            onItemClick(item)
+        }
 
         val date = LocalDate.ofEpochDay(item.expiryDate)
         val months = context.resources.getStringArray(R.array.months_short)

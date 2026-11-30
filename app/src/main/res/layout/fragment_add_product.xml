@@ -21,6 +21,7 @@
             android:src="@drawable/ic_close" />
 
         <TextView
+            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -30,6 +31,7 @@
             android:textStyle="bold" />
     </FrameLayout>
 
+    <!-- Conteúdo (faz scroll se o teclado tapar) -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -202,6 +204,19 @@
                     android:layout_height="wrap_content"
                     android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Só aparece ao editar um produto -->
+            <Button
+                android:id="@+id/btnDelete"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:text="@string/action_delete_product"
+                android:textColor="@color/sz_red"
+                android:visibility="gone" />
+
         </LinearLayout>
     </ScrollView>
 

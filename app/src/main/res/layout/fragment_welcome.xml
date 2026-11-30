@@ -39,12 +39,4 @@
         android:layout_marginTop="8dp"
         android:text="@string/action_login" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:text="@string/welcome_terms"
-        android:textColor="@color/sz_text_secondary"
-        android:textSize="12sp" />
 </LinearLayout>

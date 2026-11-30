@@ -6,10 +6,12 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.sobrazero.R
 import com.example.sobrazero.databinding.FragmentPantryBinding
 
+/** Lista de produtos da despensa */
 class PantryFragment : Fragment(R.layout.fragment_pantry) {
 
     private val viewModel: PantryViewModel by viewModels()
@@ -19,7 +21,13 @@ class PantryFragment : Fragment(R.layout.fragment_pantry) {
         val binding = FragmentPantryBinding.bind(view)
 
         // Lista vertical com o adapter
-        val adapter = PantryAdapter()
+        val adapter = PantryAdapter(
+            onItemClick = { item ->
+                val args = Bundle()
+                args.putLong("productId", item.id)
+                findNavController().navigate(R.id.action_pantry_to_product, args)
+            }
+        )
         binding.recyclerPantry.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerPantry.adapter = adapter
 

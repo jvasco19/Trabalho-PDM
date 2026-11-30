@@ -41,13 +41,13 @@
             app:popEnterAnim="@anim/stay"
             app:popExitAnim="@anim/slide_out_right"
             app:popUpTo="@id/welcomeFragment" />
+
     </fragment>
 
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.sobrazero.ui.auth.RegisterFragment"
         android:label="@string/action_create_account">
-
         <action
             android:id="@+id/action_register_to_login"
             app:destination="@id/loginFragment"
@@ -79,7 +79,18 @@
     <fragment
         android:id="@+id/pantryFragment"
         android:name="com.example.sobrazero.ui.pantry.PantryFragment"
-        android:label="@string/screen_pantry" />
+        android:label="@string/screen_pantry">
+
+        <!-- Tocar num produto -->
+        <action
+            android:id="@+id/action_pantry_to_product"
+            app:destination="@id/addProductFragment"
+            app:enterAnim="@anim/slide_up"
+            app:exitAnim="@anim/stay"
+            app:popEnterAnim="@anim/stay"
+            app:popExitAnim="@anim/slide_down" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/recipesFragment"
@@ -94,5 +105,13 @@
     <fragment
         android:id="@+id/addProductFragment"
         android:name="com.example.sobrazero.ui.product.AddProductFragment"
-        android:label="@string/screen_add_product" />
+        android:label="@string/screen_add_product">
+
+        <!-- 0 = produto novo, outro número = id do produto a editar -->
+        <argument
+            android:name="productId"
+            android:defaultValue="0L"
+            app:argType="long" />
+
+    </fragment>
 </navigation>
