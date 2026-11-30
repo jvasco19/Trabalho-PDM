@@ -1,9 +1,11 @@
 package com.example.sobrazero
 
+import android.graphics.Color
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
 import android.transition.TransitionSet
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,6 +14,7 @@ import androidx.core.view.isVisible
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
+import com.example.sobrazero.data.repository.AuthRepository
 import com.example.sobrazero.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -19,7 +22,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
 
-    // Ecrãs principais (onde a barra de navegação deve aparecer)
+    // ecrãs em que a barra de navegação deve aparecer
     private val mainScreens = setOf(
         R.id.homeFragment,
         R.id.pantryFragment,
@@ -34,13 +37,23 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val types = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            val bars = insets.getInsets(types)
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
 
         val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
         navController = navHost.navController
+
+        // ecrã inicial
+        val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+        if (AuthRepository().currentUser() == null) {
+            graph.setStartDestination(R.id.welcomeFragment)
+        } else {
+            graph.setStartDestination(R.id.homeFragment)
+        }
+        navController.graph = graph
 
         binding.navHome.setOnClickListener {
             openTab(R.id.homeFragment)
@@ -58,7 +71,7 @@ class MainActivity : AppCompatActivity() {
             openAddProduct()
         }
 
-        // Sempre que o ecrã muda, atualiza a barra
+        // sempre que o ecrã muda, atualiza a barra
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (destination.id in mainScreens) {
                 showBar()
@@ -69,6 +82,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Abre um separador da barra de navegação
     private fun openTab(destinationId: Int) {
         if (navController.currentDestination?.id == destinationId) return
 
@@ -90,9 +104,9 @@ class MainActivity : AppCompatActivity() {
         navController.navigate(R.id.addProductFragment, null, options)
     }
 
-    // Marca o separador ativo
+    // marca o separador ativo
     private fun selectTab(destinationId: Int) {
-        // Anima tudo o que muda na barra
+        // Anima tudo o que muda na barra a seguir a esta linha
         val transition = AutoTransition()
         transition.ordering = TransitionSet.ORDERING_TOGETHER
         transition.duration = 150
@@ -111,6 +125,7 @@ class MainActivity : AppCompatActivity() {
         binding.bottomBar.isVisible = false
     }
 
+    // mostra a barra depois de o ecrã de cima acabar de sair (200ms)
     private fun showBar() {
         if (binding.bottomBar.isVisible) return
 

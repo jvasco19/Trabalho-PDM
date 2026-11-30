@@ -6,17 +6,16 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Zona onde aparecem os ecras -->
+    <!-- zona onde aparecem os ecrãs -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/navHost"
         android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        app:defaultNavHost="true"
-        app:navGraph="@navigation/nav_graph" />
+        app:defaultNavHost="true" />
 
-    <!-- Barra de navegação -->
+    <!-- barra de navegação-->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
@@ -52,7 +51,6 @@
                     android:text="@string/screen_home" />
             </LinearLayout>
 
-            <!-- Espaço fixo entre itens -->
             <Space
                 android:layout_width="16dp"
                 android:layout_height="0dp" />
@@ -92,7 +90,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Botão para adicionar produto -->
+        <!-- botão de adicionar produto -->
         <ImageButton
             android:id="@+id/btnAdd"
             android:layout_width="64dp"

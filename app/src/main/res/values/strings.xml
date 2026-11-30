@@ -9,6 +9,9 @@
     <string name="screen_add_product">Novo alimento</string>
 
     <string name="action_close">Fechar</string>
+    <string name="action_back">Voltar</string>
+    <string name="msg_no_connection">Sem ligação à internet.</string>
+    <string name="msg_error">Ocorreu um erro. Tenta outra vez.</string>
 
     <!-- Novo alimento -->
     <string name="hint_barcode">Código de barras</string>
@@ -16,8 +19,28 @@
     <string name="msg_invalid_barcode">Código inválido (8 a 14 dígitos)</string>
     <string name="msg_not_found">Produto não encontrado.</string>
     <string name="msg_too_many_requests">Demasiados pedidos. Tenta daqui a um minuto.</string>
-    <string name="msg_no_connection">Sem ligação à internet.</string>
-    <string name="msg_error">Ocorreu um erro. Tenta outra vez.</string>
     <string name="product_no_name">(sem nome)</string>
     <string name="product_details">Código: %1$s\nNome: %2$s\nMarca: %3$s\nQuantidade: %4$s</string>
+
+    <!-- Autenticacao -->
+    <string name="welcome_brand">SOBRAZERO</string>
+    <string name="welcome_title">PLACEHOLDER</string>
+    <string name="welcome_terms">Ao continuar aceitas os Termos e a Política de privacidade.</string>
+    <string name="action_login">Entrar</string>
+    <string name="action_create_account">Criar conta</string>
+    <string name="hint_name">Nome</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Palavra-passe</string>
+    <string name="hint_confirm_password">Confirmar palavra-passe</string>
+    <string name="login_no_account">Ainda não tens conta? Criar conta</string>
+    <string name="register_has_account">Já tens conta? Entrar</string>
+    <string name="rule_min_length">8 caracteres</string>
+    <string name="rule_match">Coincidem</string>
+    <string name="msg_auth_invalid_email">O email não é válido.</string>
+    <string name="msg_auth_weak_password">A palavra-passe é demasiado fraca.</string>
+    <string name="msg_auth_email_in_use">Já existe uma conta com este email.</string>
+    <string name="msg_auth_wrong_credentials">Email ou palavra-passe incorretos.</string>
+
+    <!-- Perfil -->
+    <string name="action_logout">Terminar sessão</string>
 </resources>

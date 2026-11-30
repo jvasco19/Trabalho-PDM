@@ -12,6 +12,7 @@ import com.example.sobrazero.data.repository.ProductResult
 import com.example.sobrazero.data.repository.ProductStatus
 import com.example.sobrazero.databinding.FragmentAddProductBinding
 
+/** Ecrã Novo Produto */
 class AddProductFragment : Fragment(R.layout.fragment_add_product) {
 
     private val viewModel: ProductLookupViewModel by viewModels()
@@ -24,7 +25,7 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             findNavController().popBackStack()
         }
 
-        // Pesquisar valida o código e pede ao ViewModel
+        // pesquisar valida o código e pede ao ViewModel
         binding.btnSearch.setOnClickListener {
             val code = binding.etBarcode.text.toString()
             if (viewModel.isValidBarcode(code)) {
@@ -34,13 +35,13 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             }
         }
 
-        // A carregar
+        // a carregar
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
             binding.progress.isVisible = loading
             binding.btnSearch.isEnabled = !loading
         }
 
-        // Chegou um resultado, escreve-o
+        // chegou um resultado, escreve-o
         viewModel.result.observe(viewLifecycleOwner) { result ->
             binding.tvResult.text = resultText(result)
         }
