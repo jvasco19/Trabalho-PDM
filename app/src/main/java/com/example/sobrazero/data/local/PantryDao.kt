@@ -1,0 +1,28 @@
+package com.example.sobrazero.data.local
+
+import androidx.lifecycle.LiveData
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+
+@Dao
+interface PantryDao {
+
+    // produtos de uma conta
+    @Query("SELECT * FROM pantry_item WHERE userId = :userId ORDER BY expiryDate ASC")
+    fun getAll(userId: String): LiveData<List<PantryItem>>
+
+    @Query("SELECT * FROM pantry_item WHERE id = :id")
+    suspend fun getById(id: Long): PantryItem?
+
+    @Insert
+    suspend fun insert(item: PantryItem): Long
+
+    @Update
+    suspend fun update(item: PantryItem)
+
+    @Delete
+    suspend fun delete(item: PantryItem)
+}
