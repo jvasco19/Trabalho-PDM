@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 /** Base de dados local */
-@Database(entities = [PantryItem::class], version = 1)
+@Database(entities = [PantryItem::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun pantryDao(): PantryDao

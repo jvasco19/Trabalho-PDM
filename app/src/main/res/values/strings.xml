@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">SobraZero</string>
 
-    <!-- Nomes dos ecras -->
+    <!-- Nomes dos ecras-->
     <string name="screen_home">Início</string>
     <string name="screen_pantry">Despensa</string>
     <string name="screen_recipes">Receitas</string>
@@ -25,13 +25,43 @@
     <string name="expiry_calendar_hint">Toca para escolher no calendário</string>
     <string name="expiry_not_set">Ainda não definida</string>
     <string name="label_product">Produto</string>
-    <string name="hint_product_name">Nome (ex.: Iogurte natural)</string>
+    <string name="hint_product_name">Nome</string>
     <string name="hint_brand">Marca</string>
-    <string name="hint_quantity">Quantidade (ex.: 4 x 120 g)</string>
-    <string name="hint_category">Categoria (ex.: Laticínios)</string>
+    <string name="hint_quantity">Quantidade</string>
+    <string name="hint_category">Categoria</string>
     <string name="action_save">Guardar</string>
     <string name="action_save_need_expiry">Indica a validade para guardar</string>
     <string name="msg_saved">Guardado na despensa</string>
+
+    <!-- Despensa -->
+    <string name="hint_search_food">Procurar alimento</string>
+    <string name="filter_all">Todos (%1$d)</string>
+    <string name="filter_soon">Próximos 7 dias (%1$d)</string>
+    <string name="filter_later">Mais tarde (%1$d)</string>
+    <string name="section_expired">EXPIRADOS</string>
+    <string name="section_soon">PRÓXIMOS 7 DIAS</string>
+    <string name="section_later">MAIS TARDE</string>
+    <string name="days_expired">expirou</string>
+    <string name="days_today">hoje</string>
+    <string name="days_tomorrow">amanhã</string>
+    <string name="days_left">%1$d dias</string>
+    <string name="months_left">%1$d meses</string>
+    <string name="pantry_empty">A despensa está vazia.\nToca em + para adicionar um alimento.</string>
+    <string name="pantry_no_results">Nenhum alimento encontrado.</string>
+    <string-array name="months_short">
+        <item>JAN</item>
+        <item>FEV</item>
+        <item>MAR</item>
+        <item>ABR</item>
+        <item>MAI</item>
+        <item>JUN</item>
+        <item>JUL</item>
+        <item>AGO</item>
+        <item>SET</item>
+        <item>OUT</item>
+        <item>NOV</item>
+        <item>DEZ</item>
+    </string-array>
 
     <!-- Autenticacao -->
     <string name="welcome_brand">SOBRAZERO</string>

@@ -13,5 +13,6 @@
     <color name="sz_text_secondary">#5F6B64</color>
     <color name="sz_red">#B3261E</color>
     <color name="sz_red_light">#FBE1DD</color>
+    <color name="sz_amber">#8A6100</color>
     <color name="sz_amber_light">#FCEFC7</color>
 </resources>
