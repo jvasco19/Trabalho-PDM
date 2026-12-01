@@ -82,9 +82,12 @@
     <string name="hint_confirm_password">Confirmar palavra-passe</string>
     <string name="placeholder_email">nome@exemplo.pt</string>
     <string name="placeholder_password">A tua palavra-passe</string>
+    <string name="placeholder_name">Como te chamas?</string>
+    <string name="placeholder_new_password">Cria uma palavra-passe</string>
+    <string name="placeholder_confirm_password">Repete a palavra-passe</string>
     <string name="action_forgot_password">Esqueci-me da palavra-passe</string>
     <string name="login_no_account">Ainda não tens conta? <b><font color="#17221C">Criar conta</font></b></string>
-    <string name="register_has_account">Já tens conta? Entrar</string>
+    <string name="register_has_account">Já tens conta? <b><font color="#17221C">Entrar</font></b></string>
     <string name="rule_min_length">8 caracteres</string>
     <string name="rule_match">Coincidem</string>
     <string name="msg_auth_invalid_email">O email não é válido.</string>

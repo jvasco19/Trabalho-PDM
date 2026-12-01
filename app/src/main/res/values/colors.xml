@@ -11,6 +11,7 @@
     <color name="sz_surface">#FFFFFF</color>
     <color name="sz_text">#17221C</color>
     <color name="sz_text_secondary">#5F6B64</color>
+    <color name="sz_track">#DADDD2</color>
     <color name="sz_red">#B3261E</color>
     <color name="sz_red_light">#FBE1DD</color>
     <color name="sz_amber">#8A6100</color>
