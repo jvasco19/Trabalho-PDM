@@ -35,6 +35,9 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
     private val _deleted = MutableLiveData(false)
     val deleted: LiveData<Boolean> = _deleted
 
+    private val _isLocked = MutableLiveData(false)
+    val isLocked: LiveData<Boolean> = _isLocked
+
     // Ingrediente do ultimo produto encontrado
     private var foundIngredientKey: String? = null
 
@@ -42,6 +45,10 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
 
     // id do produto ja carregado
     private var loadedId = 0L
+
+    private var scannedBarcode = ""
+
+    private var lockWhenFound = false
 
     fun load(id: Long){
         if(loadedId == id)
@@ -84,14 +91,32 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
             val result = productRepository.findByBarcode(barcode.trim())
             if (result.product != null) {
                 foundIngredientKey = result.product.ingredientKey
+                if (lockWhenFound) {
+                    _isLocked.value = true
+                }
             }
+            lockWhenFound = false
             _searchResult.value = result
             _isLoading.value = false
         }
     }
 
+    // pesquisa automática do código lido pela câmara, só uma vez
+    fun searchScanned(barcode: String){
+        if (scannedBarcode == barcode)
+            return
+
+        scannedBarcode = barcode
+        lockWhenFound = true
+        search(barcode)
+    }
+
     fun clearSearchResult(){
         _searchResult.value = null
+    }
+
+    fun unlock(){
+        _isLocked.value = false
     }
 
     // validade

@@ -112,6 +112,24 @@
             android:name="productId"
             android:defaultValue="0L"
             app:argType="long" />
+        <!-- código lido pela câmara ("" = nada lido, formulário vazio) -->
+        <argument
+            android:name="barcode"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/scannerFragment"
+        android:name="com.example.sobrazero.ui.scanner.ScannerFragment"
+        android:label="@string/screen_scanner">
 
+        <!-- Vai para o Novo alimento e tira o scanner da pilha -->
+        <action
+            android:id="@+id/action_scanner_to_product"
+            app:destination="@id/addProductFragment"
+            app:popEnterAnim="@anim/stay"
+            app:popExitAnim="@anim/slide_down"
+            app:popUpTo="@id/scannerFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 </navigation>

@@ -40,6 +40,15 @@
     <string name="delete_message">%1$s vai ser removido da despensa.</string>
     <string name="action_delete">Eliminar</string>
     <string name="msg_deleted">Eliminado da despensa</string>
+    <string name="action_edit_fields">Alterar dados</string>
+
+    <!-- Ler código de barras -->
+    <string name="screen_scanner">Ler código de barras</string>
+    <string name="scanner_instructions">Aponta a câmara para o código de barras</string>
+    <string name="scanner_preview_description">Imagem da câmara</string>
+    <string name="scanner_hint">Não consegues ler? Introduz manualmente</string>
+    <string name="action_manual_entry">Introduzir manualmente</string>
+
 
     <!-- Despensa -->
     <string name="hint_search_food">Procurar alimento</string>
