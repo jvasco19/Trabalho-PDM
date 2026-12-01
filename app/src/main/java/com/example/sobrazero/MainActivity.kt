@@ -36,13 +36,6 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
-            val types = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
-            val bars = insets.getInsets(types)
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
-
         val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
         navController = navHost.navController
 
@@ -54,6 +47,21 @@ class MainActivity : AppCompatActivity() {
             graph.setStartDestination(R.id.homeFragment)
         }
         navController.graph = graph
+
+        // espaço para as barras do sistema (hora/bateria em cima, gestos em baixo)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
+            val types = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            val bars = insets.getInsets(types)
+
+            var top = bars.top
+            // ecra de boas-vindas para a imagem ir ao topo por tras da hora/bateria
+            if (navController.currentDestination?.id == R.id.welcomeFragment) {
+                top = 0
+            }
+
+            view.setPadding(bars.left, top, bars.right, bars.bottom)
+            insets
+        }
 
         binding.navHome.setOnClickListener {
             openTab(R.id.homeFragment)
@@ -73,6 +81,9 @@ class MainActivity : AppCompatActivity() {
 
         // sempre que o ecrã muda, atualiza a barra
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            // volta a calcular o espaco das barras do sistema para o novo ecra
+            ViewCompat.requestApplyInsets(binding.main)
+
             if (destination.id in mainScreens) {
                 showBar()
                 selectTab(destination.id)
