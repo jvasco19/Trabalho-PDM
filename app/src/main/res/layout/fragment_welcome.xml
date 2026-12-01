@@ -33,6 +33,7 @@
         app:layout_constraintTop_toBottomOf="@id/ivHero" />
 
     <TextView
+        android:id="@+id/tvTitle"
         style="@style/SzScreenTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -56,6 +57,7 @@
         android:layout_marginBottom="10dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:stateListAnimator="@animator/press_scale"
         android:text="@string/action_create_account"
         android:textSize="16sp"
         app:cornerRadius="29dp"
@@ -72,6 +74,7 @@
         android:layout_marginBottom="24dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:stateListAnimator="@animator/press_scale"
         android:text="@string/action_login"
         android:textColor="@color/sz_text"
         android:textSize="16sp"
