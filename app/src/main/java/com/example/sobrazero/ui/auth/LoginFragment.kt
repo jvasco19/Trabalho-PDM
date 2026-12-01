@@ -2,6 +2,7 @@ package com.example.sobrazero.ui.auth
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.PathInterpolator
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -20,6 +21,11 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentLoginBinding.bind(view)
+
+        // primeiro o título 50ms depois os campos e o link
+        slideUp(binding.tvTitle, 0)
+        slideUp(binding.formCard, 50)
+        slideUp(binding.tvForgotPassword, 50)
 
         binding.btnBack.setOnClickListener {
             findNavController().navigateUp()
@@ -66,6 +72,18 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val password = binding.etPassword.text.toString()
         val loading = viewModel.isLoading.value == true
         binding.btnLogin.isEnabled = email.isNotBlank() && password.isNotEmpty() && !loading
+    }
+
+    // a view começa invisível e sobe até ao sítio enquanto aparece
+    private fun slideUp(view: View, delay: Long) {
+        view.alpha = 0f
+        view.translationY = 16 * resources.displayMetrics.density
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setStartDelay(delay)
+            .setDuration(550)
+            .setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f))
     }
 
     private fun goToHome() {
