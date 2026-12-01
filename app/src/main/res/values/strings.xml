@@ -73,8 +73,7 @@
 
     <!-- Autenticacao -->
     <string name="welcome_brand">SOBRAZERO</string>
-    <string name="welcome_title">Placeholder.</string>
-    <string name="action_login">Entrar</string>
+    <string name="welcome_title">Menos desperdício,\nmais refeições.</string>    <string name="action_login">Entrar</string>
     <string name="action_create_account">Criar conta</string>
     <string name="hint_name">Nome</string>
     <string name="hint_email">Email</string>
