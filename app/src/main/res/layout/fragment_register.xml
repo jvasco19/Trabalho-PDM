@@ -13,7 +13,8 @@
         android:layout_height="48dp"
         android:background="@drawable/bg_icon_button"
         android:contentDescription="@string/action_back"
-        android:src="@drawable/ic_chevron_back" />
+        android:src="@drawable/ic_chevron_back"
+        android:stateListAnimator="@animator/press_scale" />
 
     <!-- Campos -->
     <ScrollView
@@ -27,6 +28,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvTitle"
                 style="@style/SzScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -36,6 +38,7 @@
                 android:textSize="36sp" />
 
             <LinearLayout
+                android:id="@+id/formCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -183,6 +186,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/rowBars"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="6dp"
@@ -207,6 +211,7 @@
 
             <!-- regras da palavra-passe (cinzento = por cumprir, verde = cumprida) -->
             <LinearLayout
+                android:id="@+id/rowRules"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="6dp"
@@ -267,6 +272,7 @@
         android:enabled="false"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:stateListAnimator="@animator/press_scale"
         android:text="@string/action_create_account"
         android:textSize="16sp"
         app:cornerRadius="29dp" />

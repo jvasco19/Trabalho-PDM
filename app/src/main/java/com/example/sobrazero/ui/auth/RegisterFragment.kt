@@ -2,6 +2,7 @@ package com.example.sobrazero.ui.auth
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.PathInterpolator
 import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -21,6 +22,11 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentRegisterBinding.bind(view)
+
+        slideUp(binding.tvTitle, 0)
+        slideUp(binding.formCard, 50)
+        slideUp(binding.rowBars, 50)
+        slideUp(binding.rowRules, 50)
 
         binding.btnBack.setOnClickListener {
             findNavController().navigateUp()
@@ -83,6 +89,17 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             view.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_rule_pending, 0, 0, 0)
             bar.setBackgroundColor(requireContext().getColor(R.color.sz_track))
         }
+    }
+
+    private fun slideUp(view: View, delay: Long) {
+        view.alpha = 0f
+        view.translationY = 16 * resources.displayMetrics.density
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setStartDelay(delay)
+            .setDuration(550)
+            .setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f))
     }
 
     private fun goToHome() {
