@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.SobraZero" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.SobraZero" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/sz_green_dark</item>
-        <item name="colorOnPrimary">@color/sz_surface</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/sz_green_light</item>
         <item name="colorOnPrimaryContainer">@color/sz_green_dark</item>
         <item name="colorSecondary">@color/sz_lime</item>
