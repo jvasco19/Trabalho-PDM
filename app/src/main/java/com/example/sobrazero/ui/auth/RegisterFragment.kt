@@ -25,7 +25,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
         slideUp(binding.tvTitle, 0)
         slideUp(binding.formCard, 50)
-        slideUp(binding.rowBars, 50)
         slideUp(binding.rowRules, 50)
 
         binding.btnBack.setOnClickListener {
@@ -72,22 +71,20 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val password = binding.etPassword.text.toString()
         val confirm = binding.etConfirm.text.toString()
 
-        showRule(binding.tvRuleLength, binding.segLength, viewModel.hasMinLength(password))
-        showRule(binding.tvRuleMatch, binding.segMatch, viewModel.passwordsMatch(password, confirm))
+        showRule(binding.tvRuleLength, viewModel.hasMinLength(password))
+        showRule(binding.tvRuleMatch, viewModel.passwordsMatch(password, confirm))
 
         val loading = viewModel.isLoading.value == true
         binding.btnRegister.isEnabled = viewModel.canRegister(name, email, password, confirm) && !loading
     }
 
-    private fun showRule(view: TextView, bar: View, ok: Boolean) {
+    private fun showRule(view: TextView, ok: Boolean) {
         if (ok) {
             view.setTextColor(requireContext().getColor(R.color.sz_green_dark))
             view.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_rule_done, 0, 0, 0)
-            bar.setBackgroundColor(requireContext().getColor(R.color.sz_green_dark))
         } else {
             view.setTextColor(requireContext().getColor(R.color.sz_text_secondary))
             view.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_rule_pending, 0, 0, 0)
-            bar.setBackgroundColor(requireContext().getColor(R.color.sz_track))
         }
     }
 
