@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="sz_green_dark">#2C7A4E</color>
+    <color name="sz_green_text">#8ED4A6</color>
     <color name="sz_background">#0F1512</color>
-    <color name="sz_surface">#1F2822</color>
-    <color name="sz_text">#E8ECE8</color>
+    <color name="sz_surface">#19211C</color>
+    <color name="sz_divider">#252F29</color>
+    <color name="sz_text">#EDF1EB</color>
     <color name="sz_text_secondary">#A3ADA6</color>
+    <color name="sz_hint">#6F7972</color>
 </resources>

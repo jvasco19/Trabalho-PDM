@@ -11,6 +11,7 @@
         <item name="colorSurface">@color/sz_surface</item>
         <item name="colorOnSurface">@color/sz_text</item>
         <item name="colorOnSurfaceVariant">@color/sz_text_secondary</item>
+        <item name="android:textColorHint">@color/sz_hint</item>
         <item name="colorError">@color/sz_red</item>
     </style>
 

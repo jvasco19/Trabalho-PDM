@@ -80,7 +80,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
 
     private fun showRule(view: TextView, ok: Boolean) {
         if (ok) {
-            view.setTextColor(requireContext().getColor(R.color.sz_green_dark))
+            view.setTextColor(requireContext().getColor(R.color.sz_green_text))
             view.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_rule_done, 0, 0, 0)
         } else {
             view.setTextColor(requireContext().getColor(R.color.sz_text_secondary))

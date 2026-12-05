@@ -76,7 +76,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/sz_background" />
+                    android:background="@color/sz_divider" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -109,7 +109,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/sz_background" />
+                    android:background="@color/sz_divider" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -154,7 +154,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/sz_background" />
+                    android:background="@color/sz_divider" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

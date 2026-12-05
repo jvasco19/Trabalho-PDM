@@ -76,7 +76,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/sz_background" />
+                    android:background="@color/sz_divider" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -128,7 +128,7 @@
                 android:gravity="center_vertical"
                 android:paddingHorizontal="4dp"
                 android:text="@string/action_forgot_password"
-                android:textColor="@color/sz_green_dark"
+                android:textColor="@color/sz_green_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 

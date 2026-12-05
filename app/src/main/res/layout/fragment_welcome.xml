@@ -26,7 +26,7 @@
         android:layout_marginTop="28dp"
         android:letterSpacing="0.1"
         android:text="@string/welcome_brand"
-        android:textColor="@color/sz_green_dark"
+        android:textColor="@color/sz_green_text"
         android:textSize="13sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
