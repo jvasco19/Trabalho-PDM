@@ -39,9 +39,14 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
         val binding = FragmentAddProductBinding.bind(view)
 
         var productId = 0L
+        var scannedBarcode = ""
         val args = arguments
         if (args != null) {
             productId = args.getLong("productId", 0L)
+            val barcodeArg = args.getString("barcode")
+            if(barcodeArg != null){
+                scannedBarcode = barcodeArg
+            }
         }
         isEditing = productId > 0
 
@@ -50,6 +55,12 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             binding.tvTitle.text = getString(R.string.screen_edit_product)
             binding.btnDelete.isVisible = true
             viewModel.load(productId)
+        }
+
+        // Veio da câmara: mete o código no campo e pesquisa sozinho
+        if (scannedBarcode.isNotEmpty()) {
+            binding.etBarcode.setText(scannedBarcode)
+            viewModel.searchScanned(scannedBarcode)
         }
 
         val oldPicker = childFragmentManager.findFragmentByTag("datePicker")
@@ -89,6 +100,11 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             )
         }
 
+        // desbloqueia os campos para o utilizador alterar o que quiser
+        binding.btnEdit.setOnClickListener {
+            viewModel.unlock()
+        }
+
         binding.btnDelete.setOnClickListener {
             confirmDelete(binding.etName.text.toString())
         }
@@ -98,6 +114,11 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             binding.progress.isVisible = loading
             binding.btnSearch.isEnabled = !loading
             updateSaveButton(binding)
+        }
+
+        // campos bloqueados (dados da câmara) ou editáveis
+        viewModel.isLocked.observe(viewLifecycleOwner) { locked ->
+            setFieldsLocked(binding, locked)
         }
 
         // preencher os campos com o produto carregado para editar
@@ -182,6 +203,18 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
         binding.etBrand.setText(item.brand ?: "")
         binding.etQuantity.setText(item.quantity ?: "")
         binding.etCategory.setText(item.category ?: "")
+    }
+
+    private fun setFieldsLocked(binding: FragmentAddProductBinding, locked: Boolean) {
+        val canEdit = !locked
+        binding.etBarcode.isEnabled = canEdit
+        binding.etName.isEnabled = canEdit
+        binding.etBrand.isEnabled = canEdit
+        binding.etQuantity.isEnabled = canEdit
+        binding.etCategory.isEnabled = canEdit
+
+        binding.btnSearch.isVisible = canEdit
+        binding.btnEdit.isVisible = locked
     }
 
     private fun openCalendar() {
