@@ -1,0 +1,70 @@
+package com.example.sobrazero.data.repository
+
+import com.example.sobrazero.data.model.Recipe
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.tasks.await
+import java.util.Date
+
+class RecipeRepository {
+    private val recipes = FirebaseFirestore.getInstance().collection("recipes")
+    private val authRepository = AuthRepository()
+
+    fun currentUserId(): String {
+        val user = authRepository.currentUser()
+        if (user == null)
+            return ""
+        return user.id
+    }
+
+    suspend fun getAll(): List<Recipe>? {
+        try {
+            val snapshot = recipes
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .get()
+                .await()
+            return snapshot.toObjects(Recipe::class.java)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return null
+        }
+    }
+
+    suspend fun getById(id: String): Recipe? {
+        try {
+            val document = recipes.document(id).get().await()
+            return document.toObject(Recipe::class.java)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return null
+        }
+    }
+
+    fun add(recipe: Recipe): Boolean {
+        val user = authRepository.currentUser()
+        if (user == null)
+            return false
+
+        val keys = mutableListOf<String>()
+        for (ingredient in recipe.ingredients) {
+            keys.add(ingredient.key)
+        }
+
+        val toSave = recipe.copy(
+            ingredientKeys = keys,
+            authorId = user.id,
+            authorName = user.name,
+            createdAd = Date()
+        )
+
+        recipes.add(toSave)
+        return true
+    }
+
+    fun delete(id: String){
+        recipes.document(id).delete()
+    }
+}
