@@ -25,7 +25,7 @@ class RecipeAdapter : RecyclerView.Adapter<RecipeHolder>() {
     override fun onBindViewHolder(holder: RecipeHolder, position: Int) {
         val recipe = recipes[position]
 
-        holder.binding.tvRecipeName.text = recipe.name
-        holder.binding.tvRecipeDetails.text = "${recipe.minutes} min · ${recipe.ingredients.size} ingredientes"
+        holder.binding.tvRecipeName.text = recipe.title
+        holder.binding.tvRecipeDetails.text = "${recipe.timeMinutes} min · ${recipe.ingredients.size} ingredientes"
     }
 }
