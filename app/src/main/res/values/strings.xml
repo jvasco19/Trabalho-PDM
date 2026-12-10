@@ -49,6 +49,10 @@
     <string name="scanner_hint">Não consegues ler? Introduz manualmente</string>
     <string name="action_manual_entry">Introduzir manualmente</string>
 
+    <!-- Receitas -->
+    <string name="recipe_ingredients">Ingredientes</string>
+    <string name="recipe_steps">Passos</string>
+
 
     <!-- Despensa -->
     <string name="hint_search_food">Procurar alimento</string>
