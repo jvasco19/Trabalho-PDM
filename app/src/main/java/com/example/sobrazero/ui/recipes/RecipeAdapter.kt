@@ -5,6 +5,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.sobrazero.data.local.SampleRecipes
 import com.example.sobrazero.databinding.ItemRecipeBinding
+import android.os.Bundle
+import androidx.navigation.findNavController
+import com.example.sobrazero.R
 
 class RecipeHolder(val binding: ItemRecipeBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -27,5 +30,10 @@ class RecipeAdapter : RecyclerView.Adapter<RecipeHolder>() {
 
         holder.binding.tvRecipeName.text = recipe.title
         holder.binding.tvRecipeDetails.text = "${recipe.timeMinutes} min · ${recipe.ingredients.size} ingredientes"
+        holder.binding.root.setOnClickListener {
+            val args = Bundle()
+            args.putString("recipeId", recipe.id)
+            it.findNavController().navigate(R.id.action_recipes_to_detail, args)
+        }
     }
 }
