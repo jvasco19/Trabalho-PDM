@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ingredient_none">Nenhum</string>
+
+    <!-- Laticínios e ovos -->
+    <string name="ingredient_leite">Leite</string>
+    <string name="ingredient_ovos">Ovos</string>
+    <string name="ingredient_manteiga">Manteiga</string>
+    <string name="ingredient_natas">Natas</string>
+    <string name="ingredient_queijo">Queijo</string>
+    <string name="ingredient_iogurte">Iogurte</string>
+
+    <!-- Mercearia -->
+    <string name="ingredient_farinha">Farinha</string>
+    <string name="ingredient_acucar">Açúcar</string>
+    <string name="ingredient_sal">Sal</string>
+    <string name="ingredient_azeite">Azeite</string>
+    <string name="ingredient_oleo">Óleo</string>
+    <string name="ingredient_arroz">Arroz</string>
+    <string name="ingredient_massa">Massa</string>
+    <string name="ingredient_feijao">Feijão</string>
+    <string name="ingredient_grao">Grão-de-bico</string>
+    <string name="ingredient_chocolate">Chocolate</string>
+    <string name="ingredient_pao">Pão</string>
+
+    <!-- Legumes e fruta -->
+    <string name="ingredient_batata">Batata</string>
+    <string name="ingredient_cebola">Cebola</string>
+    <string name="ingredient_alho">Alho</string>
+    <string name="ingredient_tomate">Tomate</string>
+    <string name="ingredient_cenoura">Cenoura</string>
+    <string name="ingredient_cogumelos">Cogumelos</string>
+    <string name="ingredient_limao">Limão</string>
+    <string name="ingredient_maca">Maçã</string>
+    <string name="ingredient_banana">Banana</string>
+
+    <!-- Carne e peixe -->
+    <string name="ingredient_frango">Frango</string>
+    <string name="ingredient_carne_vaca">Carne de vaca</string>
+    <string name="ingredient_porco">Carne de porco</string>
+    <string name="ingredient_fiambre">Fiambre</string>
+    <string name="ingredient_atum">Atum</string>
+    <string name="ingredient_bacalhau">Bacalhau</string>
+</resources>
