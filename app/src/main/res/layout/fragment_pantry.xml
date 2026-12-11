@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sz_background"
@@ -49,35 +50,121 @@
         android:layout_marginTop="8dp"
         android:scrollbars="none">
 
-        <com.google.android.material.chip.ChipGroup
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:selectionRequired="true"
-            app:singleLine="true"
-            app:singleSelection="true">
+            android:orientation="horizontal">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipAll"
-                style="@style/SzFilterChip"
+            <LinearLayout
+                android:id="@+id/filterAll"
                 android:layout_width="wrap_content"
+                android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
-                android:layout_height="wrap_content"
-                android:checked="true" />
+                android:background="@drawable/bg_filter"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="6dp">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipSoon"
-                style="@style/SzFilterChip"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
+                    android:text="@string/filter_all"
+                    android:textColor="@color/filter_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCountAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_filter_count"
+                    android:duplicateParentState="true"
+                    android:gravity="center"
+                    android:minWidth="28dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="@color/filter_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="5" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/filterSoon"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:background="@drawable/bg_filter"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="6dp">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipLater"
-                style="@style/SzFilterChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
+                    android:text="@string/filter_soon"
+                    android:textColor="@color/filter_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-        </com.google.android.material.chip.ChipGroup>
+                <TextView
+                    android:id="@+id/tvCountSoon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_filter_count"
+                    android:duplicateParentState="true"
+                    android:gravity="center"
+                    android:minWidth="28dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="@color/filter_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/filterLater"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_filter"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
+                    android:text="@string/filter_later"
+                    android:textColor="@color/filter_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCountLater"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_filter_count"
+                    android:duplicateParentState="true"
+                    android:gravity="center"
+                    android:minWidth="28dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="@color/filter_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="2" />
+            </LinearLayout>
+        </LinearLayout>
     </HorizontalScrollView>
 
     <!-- Lista (ou mensagem quando está vazia) -->

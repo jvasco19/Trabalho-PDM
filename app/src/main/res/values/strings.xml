@@ -52,9 +52,9 @@
 
     <!-- Despensa -->
     <string name="hint_search_food">Procurar alimento</string>
-    <string name="filter_all">Todos (%1$d)</string>
-    <string name="filter_soon">Próximos 7 dias (%1$d)</string>
-    <string name="filter_later">Mais tarde (%1$d)</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_soon">Próximos 7 dias</string>
+    <string name="filter_later">Mais tarde</string>
     <string name="section_expired">EXPIRADOS</string>
     <string name="section_soon">PRÓXIMOS 7 DIAS</string>
     <string name="section_later">MAIS TARDE</string>
