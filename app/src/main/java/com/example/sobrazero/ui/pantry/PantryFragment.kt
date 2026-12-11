@@ -36,17 +36,17 @@ class PantryFragment : Fragment(R.layout.fragment_pantry) {
             render(binding, adapter)
         }
 
-        binding.chipAll.setOnClickListener {
+        binding.filterAll.setOnClickListener {
             viewModel.filter = PantryFilter.ALL
             render(binding, adapter)
         }
 
-        binding.chipSoon.setOnClickListener {
+        binding.filterSoon.setOnClickListener {
             viewModel.filter = PantryFilter.SOON
             render(binding, adapter)
         }
 
-        binding.chipLater.setOnClickListener {
+        binding.filterLater.setOnClickListener {
             viewModel.filter = PantryFilter.LATER
             render(binding, adapter)
         }
@@ -60,9 +60,13 @@ class PantryFragment : Fragment(R.layout.fragment_pantry) {
     private fun render(binding: FragmentPantryBinding, adapter: PantryAdapter) {
         val items = viewModel.items.value ?: emptyList()
 
-        binding.chipAll.text = getString(R.string.filter_all, items.size)
-        binding.chipSoon.text = getString(R.string.filter_soon, viewModel.countSoon(items))
-        binding.chipLater.text = getString(R.string.filter_later, viewModel.countLater(items))
+        binding.tvCountAll.text = items.size.toString()
+        binding.tvCountSoon.text = viewModel.countSoon(items).toString()
+        binding.tvCountLater.text = viewModel.countLater(items).toString()
+
+        binding.filterAll.isSelected = viewModel.filter == PantryFilter.ALL
+        binding.filterSoon.isSelected = viewModel.filter == PantryFilter.SOON
+        binding.filterLater.isSelected = viewModel.filter == PantryFilter.LATER
 
         val rows = viewModel.buildRows(items)
         adapter.submit(rows)

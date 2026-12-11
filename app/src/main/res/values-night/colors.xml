@@ -8,4 +8,9 @@
     <color name="sz_text">#EDF1EB</color>
     <color name="sz_text_secondary">#A3ADA6</color>
     <color name="sz_hint">#6F7972</color>
+    <color name="sz_green_light">#1F3D2C</color>
+    <color name="sz_red">#F2A493</color>
+    <color name="sz_red_light">#3D211C</color>
+    <color name="sz_amber">#EBC66B</color>
+    <color name="sz_amber_light">#3A3015</color>
 </resources>
