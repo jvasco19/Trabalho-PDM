@@ -19,6 +19,8 @@ import com.example.sobrazero.databinding.ActivityMainBinding
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatDelegate
+import com.example.sobrazero.data.local.ThemeSettings
 
 class MainActivity : AppCompatActivity() {
 
@@ -33,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppCompatDelegate.setDefaultNightMode(ThemeSettings.load(this))
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()

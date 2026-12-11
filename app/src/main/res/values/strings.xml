@@ -145,4 +145,13 @@
         <item>novembro</item>
         <item>dezembro</item>
     </string-array>
+    <!-- Definições -->
+    <string name="screen_settings">Definições</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_account">Conta</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="action_change_name">Alterar nome</string>
+    <string name="action_change_password">Alterar palavra-passe</string>
 </resources>
