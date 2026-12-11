@@ -61,5 +61,9 @@ class ExpiringAdapter : RecyclerView.Adapter<ExpiringHolder>() {
         }
         binding.tvWhen.setTextColor(context.getColor(textColor))
         binding.tvWhen.backgroundTintList = ColorStateList.valueOf(context.getColor(backgroundColor))
+
+        val percent = ((7 - days) * 100 / 7).toInt()
+        binding.progress.progress = percent
+        binding.progress.setIndicatorColor(context.getColor(textColor))
     }
 }
