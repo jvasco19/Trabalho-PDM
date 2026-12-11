@@ -8,4 +8,5 @@
     <color name="sz_text">#EDF1EB</color>
     <color name="sz_text_secondary">#A3ADA6</color>
     <color name="sz_hint">#6F7972</color>
+    <color name="sz_border">#3B463F</color>
 </resources>

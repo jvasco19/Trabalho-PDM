@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,11 +10,37 @@
     android:paddingTop="20dp"
     android:paddingEnd="20dp">
 
-    <TextView
-        style="@style/SzScreenTitle"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/screen_recipes" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/SzScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/screen_recipes" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareRecipe"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="16dp"
+            android:stateListAnimator="@animator/press_scale"
+            android:text="@string/action_share_recipe"
+            android:textColor="@color/sz_green_text"
+            android:textSize="14sp"
+            app:backgroundTint="@color/sz_surface"
+            app:cornerRadius="22dp"
+            app:icon="@drawable/ic_plus"
+            app:iconPadding="6dp"
+            app:iconTint="@color/sz_green_text" />
+    </LinearLayout>
 
     <!-- Lista com a roda de carregar -->
     <FrameLayout

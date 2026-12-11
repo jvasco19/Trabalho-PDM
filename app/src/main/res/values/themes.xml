@@ -9,6 +9,8 @@
         <item name="android:colorBackground">@color/sz_background</item>
         <item name="android:windowBackground">@color/sz_background</item>
         <item name="colorSurface">@color/sz_surface</item>
+        <item name="colorSurfaceContainerLow">@color/sz_surface</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="colorOnSurface">@color/sz_text</item>
         <item name="colorOnSurfaceVariant">@color/sz_text_secondary</item>
         <item name="android:textColorHint">@color/sz_hint</item>

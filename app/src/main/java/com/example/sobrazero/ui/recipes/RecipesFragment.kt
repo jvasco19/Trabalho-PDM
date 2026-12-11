@@ -27,6 +27,10 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             }
         )
 
+        binding.btnShareRecipe.setOnClickListener {
+            findNavController().navigate(R.id.action_recipes_to_form)
+        }
+
         binding.recipeList.layoutManager = LinearLayoutManager(requireContext())
         binding.recipeList.adapter = adapter
 

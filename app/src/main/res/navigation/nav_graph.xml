@@ -105,6 +105,14 @@
             app:popEnterAnim="@anim/stay"
             app:popExitAnim="@anim/slide_out_right" />
 
+        <action
+            android:id="@+id/action_recipes_to_form"
+            app:destination="@id/recipeFormFragment"
+            app:enterAnim="@anim/slide_up"
+            app:exitAnim="@anim/stay"
+            app:popEnterAnim="@anim/stay"
+            app:popExitAnim="@anim/slide_down" />
+
     </fragment>
 
     <fragment
@@ -114,6 +122,17 @@
 
         <argument
             android:name="recipeId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/recipeFormFragment"
+        android:name="com.example.sobrazero.ui.recipes.RecipeFormFragment"
+        android:label="@string/screen_new_recipe">
+
+        <argument
+            android:name="recipeId"
+            android:defaultValue=""
             app:argType="string" />
     </fragment>
 
