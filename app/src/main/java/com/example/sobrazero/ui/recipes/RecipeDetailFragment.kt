@@ -9,6 +9,8 @@ import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.R
 import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.databinding.FragmentRecipeDetailBinding
+import com.example.sobrazero.databinding.ItemRecipeIngredientBinding
+import com.example.sobrazero.databinding.ItemRecipeStepBinding
 
 class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
 
@@ -54,30 +56,31 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
         binding.tvDetailTitle.text = recipe.title
-        binding.tvDetailInfo.text = getString(R.string.recipe_detail_info, recipe.timeMinutes, recipe.servings, recipe.authorName)
+        binding.tvTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
+        binding.tvServings.text = recipe.servings.toString()
 
-        var ingredientsText = ""
+        binding.ingredientList.removeAllViews()
         for (ingredient in recipe.ingredients) {
             val listIngredient = IngredientList.findByKey(ingredient.key)
             if (listIngredient == null)
                 continue
 
-            val name = getString(listIngredient.nameRes)
-            if (pantryKeys.contains(ingredient.key)) {
-                ingredientsText += getString(R.string.recipe_ingredient_have, name, ingredient.amount) + "\n"
-            } else {
-                ingredientsText += getString(R.string.recipe_ingredient_missing, name, ingredient.amount) + "\n"
-            }
+            val row = ItemRecipeIngredientBinding.inflate(layoutInflater, binding.ingredientList, false)
+            row.tvName.text = getString(listIngredient.nameRes)
+            row.tvAmount.text = ingredient.amount
+            row.tvTag.visibility = View.GONE
+            row.dot.alpha = if (pantryKeys.contains(ingredient.key)) 1f else 0.3f
+            binding.ingredientList.addView(row.root)
         }
-        binding.tvIngredients.text = ingredientsText
 
-        // Numerar os passos
-        var stepsText = ""
+        binding.stepList.removeAllViews()
         var number = 1
         for (step in recipe.steps) {
-            stepsText += getString(R.string.recipe_step, number, step) + "\n"
+            val row = ItemRecipeStepBinding.inflate(layoutInflater, binding.stepList, false)
+            row.tvNumber.text = number.toString()
+            row.tvText.text = step
+            binding.stepList.addView(row.root)
             number++
         }
-        binding.tvSteps.text = stepsText
     }
 }
