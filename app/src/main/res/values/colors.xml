@@ -18,4 +18,5 @@
     <color name="sz_red_light">#FBE1DD</color>
     <color name="sz_amber">#8A6100</color>
     <color name="sz_amber_light">#FCEFC7</color>
+    <color name="sz_on_lime">#17221C</color>
 </resources>

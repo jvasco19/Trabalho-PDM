@@ -97,7 +97,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Abre um separador da barra de navegação
-    private fun openTab(destinationId: Int) {
+    fun openTab(destinationId: Int) {
         if (navController.currentDestination?.id == destinationId) return
 
         val options = NavOptions.Builder()
