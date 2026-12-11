@@ -19,5 +19,5 @@ data class Recipe(
     val steps: List<String> = emptyList(),
     val authorId: String = "",
     val authorName: String = "",
-    val createdAd: Date? = null
+    val createdAt: Date? = null
 )

@@ -20,11 +20,11 @@ class RecipeRepository {
 
     suspend fun getAll(): List<Recipe>? {
         try {
-            val snapshot = recipes
+            val result = recipes
                 .orderBy("createdAt", Query.Direction.DESCENDING)
                 .get()
                 .await()
-            return snapshot.toObjects(Recipe::class.java)
+            return result.toObjects(Recipe::class.java)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -43,6 +43,7 @@ class RecipeRepository {
         }
     }
 
+    // Publica uma receita em nome de quem tem a sessão iniciada
     fun add(recipe: Recipe): Boolean {
         val user = authRepository.currentUser()
         if (user == null)
@@ -57,7 +58,7 @@ class RecipeRepository {
             ingredientKeys = keys,
             authorId = user.id,
             authorName = user.name,
-            createdAd = Date()
+            createdAt = Date()
         )
 
         recipes.add(toSave)
