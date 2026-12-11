@@ -99,6 +99,6 @@
             android:background="@drawable/bg_add_button"
             android:contentDescription="@string/screen_add_product"
             android:src="@drawable/ic_add"
-            app:tint="@color/sz_surface" />
+            app:tint="@color/white" />
     </LinearLayout>
 </LinearLayout>

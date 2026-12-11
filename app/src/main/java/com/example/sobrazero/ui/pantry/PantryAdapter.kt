@@ -93,7 +93,7 @@ class PantryAdapter(
         val days = item.daysLeft()
         binding.tvDaysLeft.text = daysText(context, days)
 
-        var textColor = R.color.sz_green_dark
+        var textColor = R.color.sz_green_text
         var backgroundColor = R.color.sz_green_light
         if (days <= 2) {
             textColor = R.color.sz_red
