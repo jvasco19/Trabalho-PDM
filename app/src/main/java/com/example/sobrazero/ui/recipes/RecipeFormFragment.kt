@@ -2,6 +2,8 @@ package com.example.sobrazero.ui.recipes
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.OvershootInterpolator
+import android.view.animation.PathInterpolator
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.core.widget.doAfterTextChanged
@@ -34,6 +36,8 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names)
         binding.dropdownIngredient.setAdapter(adapter)
+
+        slideUp(binding.content)
 
         showTime(binding)
         showServings(binding)
@@ -191,5 +195,29 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
 
         sheet.show()
+        pop(sheetBinding.ivCheck)
+    }
+
+    private fun slideUp(view: View) {
+        view.alpha = 0f
+        view.translationY = 16 * resources.displayMetrics.density
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(550)
+            .setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f))
+    }
+
+    private fun pop(view: View) {
+        view.alpha = 0f
+        view.scaleX = 0.4f
+        view.scaleY = 0.4f
+        view.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setStartDelay(150)
+            .setDuration(500)
+            .setInterpolator(OvershootInterpolator())
     }
 }

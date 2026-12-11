@@ -10,6 +10,7 @@
     android:paddingBottom="24dp">
 
     <ImageView
+        android:id="@+id/ivCheck"
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:background="@drawable/bg_lime_circle"
