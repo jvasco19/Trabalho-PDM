@@ -3,17 +3,24 @@ package com.example.sobrazero.ui.recipes
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.sobrazero.data.local.SampleRecipes
 import com.example.sobrazero.databinding.ItemRecipeBinding
-import android.os.Bundle
-import androidx.navigation.findNavController
 import com.example.sobrazero.R
+import com.example.sobrazero.data.model.Recipe
 
 class RecipeHolder(val binding: ItemRecipeBinding) : RecyclerView.ViewHolder(binding.root)
 
-class RecipeAdapter : RecyclerView.Adapter<RecipeHolder>() {
+class RecipeAdapter(
+    private val onRecipeClick: (Recipe) -> Unit
+) : RecyclerView.Adapter<RecipeHolder>() {
 
-    private val recipes = SampleRecipes.list
+    private var recipes: List<Recipe> = emptyList()
+    private var pantryKeys: Set<String> = emptySet()
+
+    fun submit(newRecipes: List<Recipe>, newPantryKeys: Set<String>) {
+        recipes = newRecipes
+        pantryKeys = newPantryKeys
+        notifyDataSetChanged()
+    }
 
     override fun getItemCount(): Int {
         return recipes.size
@@ -27,13 +34,16 @@ class RecipeAdapter : RecyclerView.Adapter<RecipeHolder>() {
 
     override fun onBindViewHolder(holder: RecipeHolder, position: Int) {
         val recipe = recipes[position]
+        val context = holder.binding.root.context
 
         holder.binding.tvRecipeName.text = recipe.title
-        holder.binding.tvRecipeDetails.text = "${recipe.timeMinutes} min · ${recipe.ingredients.size} ingredientes"
+        val have = RecipeMatcher.countHave(recipe, pantryKeys)
+        val total = RecipeMatcher.countKnown(recipe)
+        holder.binding.tvRecipeDetails.text =
+            context.getString(R.string.recipe_list_details, recipe.timeMinutes, have, total)
+
         holder.binding.root.setOnClickListener {
-            val args = Bundle()
-            args.putString("recipeId", recipe.id)
-            it.findNavController().navigate(R.id.action_recipes_to_detail, args)
+            onRecipeClick(recipe)
         }
     }
 }

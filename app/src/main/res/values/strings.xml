@@ -49,11 +49,6 @@
     <string name="scanner_hint">Não consegues ler? Introduz manualmente</string>
     <string name="action_manual_entry">Introduzir manualmente</string>
 
-    <!-- Receitas -->
-    <string name="recipe_ingredients">Ingredientes</string>
-    <string name="recipe_steps">Passos</string>
-
-
     <!-- Despensa -->
     <string name="hint_search_food">Procurar alimento</string>
     <string name="filter_all">Todos (%1$d)</string>
@@ -110,4 +105,16 @@
 
     <!-- Perfil -->
     <string name="action_logout">Terminar sessão</string>
+
+    <!-- Receitas -->
+    <string name="recipe_ingredients">Ingredientes</string>
+    <string name="recipe_steps">Passos</string>
+    <string name="recipe_list_details">%1$d min - Tens %2$d de %3$d</string>
+    <string name="recipes_empty">Ainda não há receitas.</string>
+    <string name="msg_recipes_error">Não foi possível carregar as receitas.</string>
+    <string name="recipe_detail_info">%1$d min - %2$d doses - por %3$s</string>
+    <string name="recipe_ingredient_have">✓ %1$s - %2$s</string>
+    <string name="recipe_ingredient_missing">✗ %1$s - %2$s</string>
+    <string name="recipe_step">%1$d. %2$s</string>
+    <string name="msg_recipe_not_found">Receita não encontrada.</string>
 </resources>

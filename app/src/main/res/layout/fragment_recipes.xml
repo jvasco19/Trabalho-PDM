@@ -15,14 +15,36 @@
         android:layout_height="wrap_content"
         android:text="@string/screen_recipes" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerRecipes"
+    <!-- Lista com a roda de carregar -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="8dp"
-        tools:itemCount="5"
-        tools:listitem="@layout/item_recipe" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recipeList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_recipe" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/sz_text_secondary"
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>

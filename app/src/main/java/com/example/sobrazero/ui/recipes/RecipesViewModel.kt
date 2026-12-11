@@ -1,0 +1,45 @@
+package com.example.sobrazero.ui.recipes
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import com.example.sobrazero.data.local.PantryItem
+import com.example.sobrazero.data.model.Recipe
+import com.example.sobrazero.data.repository.PantryRepository
+import com.example.sobrazero.data.repository.RecipeRepository
+import kotlinx.coroutines.launch
+
+class RecipesViewModel(application: Application) : AndroidViewModel(application) {
+    private val recipeRepository = RecipeRepository()
+    private val pantryRepository = PantryRepository(application)
+
+    val pantryItems: LiveData<List<PantryItem>> = pantryRepository.getAll()
+
+    private val _recipes = MutableLiveData<List<Recipe>>(emptyList())
+    val recipes: LiveData<List<Recipe>> = _recipes
+
+    private val _isLoading = MutableLiveData(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    private val _hasError = MutableLiveData(false)
+    val hasError: LiveData<Boolean> = _hasError
+
+    fun load() {
+        if(_isLoading.value == true)
+            return
+
+        _isLoading.value = true
+        viewModelScope.launch {
+            val result = recipeRepository.getAll()
+            if (result == null) {
+                _hasError.value = true
+            } else {
+                _hasError.value = false
+                _recipes.value = result
+            }
+            _isLoading.value = false
+        }
+    }
+}
