@@ -49,13 +49,8 @@ class RecipeRepository {
         if (user == null)
             return false
 
-        val keys = mutableListOf<String>()
-        for (ingredient in recipe.ingredients) {
-            keys.add(ingredient.key)
-        }
-
         val toSave = recipe.copy(
-            ingredientKeys = keys,
+            ingredientKeys = keysOf(recipe),
             authorId = user.id,
             authorName = user.name,
             createdAt = Date()
@@ -65,7 +60,20 @@ class RecipeRepository {
         return true
     }
 
+    fun update(recipe: Recipe) {
+        val toSave = recipe.copy(ingredientKeys = keysOf(recipe))
+        recipes.document(recipe.id).set(toSave)
+    }
+
     fun delete(id: String){
         recipes.document(id).delete()
+    }
+
+    private fun keysOf(recipe: Recipe): List<String> {
+        val keys = mutableListOf<String>()
+        for (ingredient in recipe.ingredients) {
+            keys.add(ingredient.key)
+        }
+        return keys
     }
 }
