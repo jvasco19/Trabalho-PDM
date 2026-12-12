@@ -259,13 +259,27 @@ object IngredientList {
         if (text.isBlank())
             return null
 
+        var bestKey: String? = null
+        var bestPosition = 0
+        var bestLength = 0
+
         for (ingredient in all) {
             for (synonym in ingredient.synonyms) {
-                if (text.contains(" " + simplify(synonym) + " "))
-                    return ingredient.key
+                val word = " " + simplify(synonym) + " "
+                val position = text.indexOf(word)
+                if (position >= 0) {
+                    val first = bestKey == null
+                    val earlier = position < bestPosition
+                    val longer = position == bestPosition && word.length > bestLength
+                    if (first || earlier || longer) {
+                        bestKey = ingredient.key
+                        bestPosition = position
+                        bestLength = word.length
+                    }
+                }
             }
         }
-        return null
+        return bestKey
     }
 
     // Passa a minúsculas, tira acentos e troca pontuação por espaços
