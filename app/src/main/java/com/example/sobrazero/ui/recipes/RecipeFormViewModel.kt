@@ -25,6 +25,12 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
     private val _image = MutableLiveData("")
     val image: LiveData<String> = _image
 
+    private val _time = MutableLiveData(30)
+    val time: LiveData<Int> = _time
+
+    private val _servings = MutableLiveData(4)
+    val servings: LiveData<Int> = _servings
+
     private val _recipeToFill = MutableLiveData<Recipe?>(null)
     val recipeToFill: LiveData<Recipe?> = _recipeToFill
 
@@ -32,6 +38,8 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
     val saved: LiveData<Boolean> = _saved
 
     private var editingRecipe: Recipe? = null
+
+    var publishedShown = false
 
     private var loadedId = ""
 
@@ -46,6 +54,9 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
                 editingRecipe = recipe
                 _ingredients.value = recipe.ingredients
                 _steps.value = recipe.steps
+                _image.value = recipe.image
+                _time.value = recipe.timeMinutes
+                _servings.value = recipe.servings
                 _recipeToFill.value = recipe
             }
         }
@@ -61,6 +72,24 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
 
     fun removeImage() {
         _image.value = ""
+    }
+
+    fun changeTime(change: Int) {
+        var minutes = (_time.value ?: 30) + change
+        if (minutes < 5)
+            minutes = 5
+        if (minutes > 240)
+            minutes = 240
+        _time.value = minutes
+    }
+
+    fun changeServings(change: Int) {
+        var number = (_servings.value ?: 4) + change
+        if (number < 1)
+            number = 1
+        if (number > 20)
+            number = 20
+        _servings.value = number
     }
 
     fun addIngredient(key: String, amount: String): Boolean {
@@ -116,23 +145,27 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
         return title.isNotBlank() && ingredients.isNotEmpty() && steps.isNotEmpty()
     }
 
-    fun save(title: String, description: String, timeText: String, servingsText: String) {
+    fun save(title: String, description: String) {
         if (!canSave(title))
             return
 
         val ingredients = _ingredients.value ?: emptyList()
         val steps = _steps.value ?: emptyList()
+        val image = _image.value ?: ""
+        val time = _time.value ?: 30
+        val servings = _servings.value ?: 4
 
         val editing = editingRecipe
         if (editing == null) {
             val recipe = Recipe(
                 title = title.trim(),
                 description = description.trim(),
-                timeMinutes = toNumber(timeText),
-                servings = toNumber(servingsText),
+                timeMinutes = time,
+                servings = servings,
                 ingredients = ingredients,
                 steps = steps,
-                shared = RecipeSettings.isShared(getApplication())
+                shared = RecipeSettings.isShared(getApplication()),
+                image = image
             )
             val added = repository.add(recipe)
             if (!added)
@@ -141,21 +174,14 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
             val changed = editing.copy(
                 title = title.trim(),
                 description = description.trim(),
-                timeMinutes = toNumber(timeText),
-                servings = toNumber(servingsText),
+                timeMinutes = time,
+                servings = servings,
                 ingredients = ingredients,
-                steps = steps
+                steps = steps,
+                image = image
             )
             repository.update(changed)
         }
         _saved.value = true
-    }
-
-    private fun toNumber(text: String): Int {
-        val number = text.trim().toIntOrNull()
-        if (number == null)
-            return 0
-
-        return number
     }
 }
