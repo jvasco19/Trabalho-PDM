@@ -23,6 +23,8 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private val viewModel: RecipesViewModel by viewModels()
 
     private var contentShown = false
+    private var shownCount = 0
+    private var emptyMessage = R.string.recipes_empty
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -38,7 +40,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             findNavController().navigate(R.id.action_recipes_to_form)
         }
 
-        selectFilter(binding, binding.filterSuggestions)
+        binding.filterSuggestions.isSelected = true
 
         binding.filterSuggestions.setOnClickListener {
             selectFilter(binding, binding.filterSuggestions)
@@ -69,11 +71,11 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) {
-            updateScreen(binding)
+            updateStatus(binding)
         }
 
         viewModel.hasError.observe(viewLifecycleOwner) {
-            updateScreen(binding)
+            updateStatus(binding)
         }
     }
 
@@ -94,7 +96,6 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun updateScreen(binding: FragmentRecipesBinding) {
         val recipes = viewModel.recipes.value ?: emptyList()
         val items = viewModel.pantryItems.value ?: emptyList()
-        val loading = viewModel.isLoading.value == true
 
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
@@ -103,7 +104,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         binding.tvAlsoTitle.isVisible = false
 
         var shown = recipes
-        var emptyMessage = R.string.recipes_empty
+        emptyMessage = R.string.recipes_empty
 
         if (binding.filterSuggestions.isSelected) {
             shown = RecipeMatcher.suggestions(recipes, items)
@@ -136,9 +137,17 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             }
         }
 
+        shownCount = shown.size
+        updateStatus(binding)
+    }
+
+    private fun updateStatus(binding: FragmentRecipesBinding) {
+        val recipes = viewModel.recipes.value ?: emptyList()
+        val loading = viewModel.isLoading.value == true
+
         binding.progress.isVisible = loading && recipes.isEmpty()
 
-        if (shown.isEmpty() && !loading) {
+        if (shownCount == 0 && !loading) {
             if (viewModel.hasError.value == true) {
                 binding.tvEmpty.text = getString(R.string.msg_recipes_error)
             } else {

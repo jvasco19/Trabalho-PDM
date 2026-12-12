@@ -35,10 +35,13 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             val result = recipeRepository.getAll()
             if (result == null) {
-                _hasError.value = true
+                if (_hasError.value != true)
+                    _hasError.value = true
             } else {
-                _hasError.value = false
-                _recipes.value = result
+                if (_hasError.value != false)
+                    _hasError.value = false
+                if (result != _recipes.value)
+                    _recipes.value = result
             }
             _isLoading.value = false
         }
