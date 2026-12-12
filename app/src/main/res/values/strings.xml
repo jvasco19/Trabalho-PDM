@@ -24,7 +24,7 @@
     <string name="msg_too_many_requests">Demasiados pedidos. Tenta daqui a um minuto.</string>
     <string name="label_expiry">Data de validade</string>
     <string name="label_required">OBRIGATÓRIO</string>
-    <string name="expiry_calendar_hint">Toca para escolher no calendário</string>
+    <string name="expiry_calendar_hint">Ou escolhe no calendário</string>
     <string name="expiry_not_set">Ainda não definida</string>
     <string name="label_product">Produto</string>
     <string name="hint_product_name">Nome</string>
@@ -165,4 +165,13 @@
     <string name="stepper_plus">+</string>
     <string name="action_fewer_days">Menos um dia</string>
     <string name="action_more_days">Mais um dia</string>
+    <!-- Novo alimento -->
+    <string name="quick_3_days">3 dias</string>
+    <string name="quick_1_week">1 semana</string>
+    <string name="quick_2_weeks">2 semanas</string>
+    <string name="quick_1_month">1 mês</string>
+    <string name="hint_ex_name">Ex.: Iogurte natural</string>
+    <string name="hint_ex_brand">Ex.: Marca do produto</string>
+    <string name="hint_ex_quantity">Ex.: 4 × 120 g</string>
+    <string name="hint_ex_category">Ex.: Laticínios</string>
 </resources>

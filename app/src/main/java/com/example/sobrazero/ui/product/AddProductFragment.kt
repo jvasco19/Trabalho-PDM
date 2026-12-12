@@ -54,6 +54,7 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
         if (isEditing) {
             binding.tvTitle.text = getString(R.string.screen_edit_product)
             binding.btnDelete.isVisible = true
+            binding.btnScan.isVisible = false
             viewModel.load(productId)
         }
 
@@ -72,6 +73,11 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             findNavController().popBackStack()
         }
 
+        binding.btnScan.setOnClickListener {
+            findNavController().popBackStack()
+            findNavController().navigate(R.id.scannerFragment)
+        }
+
         // pesquisar valida o código e pede ao ViewModel
         binding.btnSearch.setOnClickListener {
             val code = binding.etBarcode.text.toString()
@@ -80,6 +86,26 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
             } else {
                 binding.etBarcode.error = getString(R.string.msg_invalid_barcode)
             }
+        }
+
+        binding.chipTomorrow.setOnClickListener {
+            setExpiryInDays(1)
+        }
+
+        binding.chip3Days.setOnClickListener {
+            setExpiryInDays(3)
+        }
+
+        binding.chipWeek.setOnClickListener {
+            setExpiryInDays(7)
+        }
+
+        binding.chip2Weeks.setOnClickListener {
+            setExpiryInDays(14)
+        }
+
+        binding.chipMonth.setOnClickListener {
+            setExpiryInDays(30)
         }
 
         binding.cardCalendar.setOnClickListener {
@@ -138,7 +164,7 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
         }
 
         viewModel.expiryDate.observe(viewLifecycleOwner) { date ->
-            binding.tvExpiry.text = expiryText(date)
+            showExpiry(binding, date)
             updateSaveButton(binding)
         }
 
@@ -159,6 +185,31 @@ class AddProductFragment : Fragment(R.layout.fragment_add_product) {
                 findNavController().popBackStack()
             }
         }
+    }
+
+    private fun setExpiryInDays(days: Long) {
+        viewModel.setExpiryDate(LocalDate.now().plusDays(days))
+    }
+
+    private fun showExpiry(binding: FragmentAddProductBinding, date: Long?) {
+        binding.tvExpiry.text = expiryText(date)
+
+        if (date == null) {
+            binding.cardCalendar.setBackgroundResource(R.drawable.bg_calendar_missing)
+        } else {
+            binding.cardCalendar.setBackgroundResource(R.drawable.bg_card)
+        }
+
+        var days = -1L
+        if (date != null) {
+            days = date - LocalDate.now().toEpochDay()
+        }
+
+        binding.chipTomorrow.isSelected = days == 1L
+        binding.chip3Days.isSelected = days == 3L
+        binding.chipWeek.isSelected = days == 7L
+        binding.chip2Weeks.isSelected = days == 14L
+        binding.chipMonth.isSelected = days == 30L
     }
 
     private fun confirmDelete(name: String){
