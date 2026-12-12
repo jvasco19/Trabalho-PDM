@@ -2,6 +2,7 @@ package com.example.sobrazero.data.repository
 
 import com.example.sobrazero.data.model.User
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
@@ -49,6 +50,45 @@ class AuthRepository {
     suspend fun login(email: String, password: String): AuthStatus {
         try {
             auth.signInWithEmailAndPassword(email.trim(), password).await()
+            return AuthStatus.SUCCESS
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return toStatus(e)
+        }
+    }
+
+    suspend fun changeName(name: String): AuthStatus {
+        val user = auth.currentUser
+        if (user == null) {
+            return AuthStatus.ERROR
+        }
+        try {
+            val profile = UserProfileChangeRequest.Builder()
+                .setDisplayName(name.trim())
+                .build()
+            user.updateProfile(profile).await()
+            return AuthStatus.SUCCESS
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return toStatus(e)
+        }
+    }
+
+    suspend fun changePassword(currentPassword: String, newPassword: String): AuthStatus {
+        val user = auth.currentUser
+        if (user == null) {
+            return AuthStatus.ERROR
+        }
+        val email = user.email
+        if (email == null) {
+            return AuthStatus.ERROR
+        }
+        try {
+            val credential = EmailAuthProvider.getCredential(email, currentPassword)
+            user.reauthenticate(credential).await()
+            user.updatePassword(newPassword).await()
             return AuthStatus.SUCCESS
         } catch (e: CancellationException) {
             throw e
