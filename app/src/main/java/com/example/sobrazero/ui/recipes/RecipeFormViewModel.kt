@@ -1,16 +1,18 @@
 package com.example.sobrazero.ui.recipes
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.sobrazero.data.local.RecipeSettings
 import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.data.model.RecipeIngredient
 import com.example.sobrazero.data.repository.RecipeRepository
 import kotlinx.coroutines.launch
 
-class RecipeFormViewModel : ViewModel() {
+class RecipeFormViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = RecipeRepository()
 
@@ -118,7 +120,8 @@ class RecipeFormViewModel : ViewModel() {
                 timeMinutes = toNumber(timeText),
                 servings = toNumber(servingsText),
                 ingredients = ingredients,
-                steps = steps
+                steps = steps,
+                shared = RecipeSettings.isShared(getApplication())
             )
             val added = repository.add(recipe)
             if (!added)

@@ -7,12 +7,14 @@ import androidx.lifecycle.viewModelScope
 import com.example.sobrazero.data.model.User
 import com.example.sobrazero.data.repository.AuthRepository
 import com.example.sobrazero.data.repository.AuthStatus
+import com.example.sobrazero.data.repository.RecipeRepository
 import kotlinx.coroutines.launch
 
 /** Lógica do ecrã Perfil */
 class ProfileViewModel : ViewModel() {
 
     private val repository = AuthRepository()
+    private val recipeRepository = RecipeRepository()
 
     private val _user = MutableLiveData<User?>(repository.currentUser())
     val user: LiveData<User?> = _user
@@ -78,5 +80,11 @@ class ProfileViewModel : ViewModel() {
 
     fun clearPasswordResult(){
         _passwordResult.value = null
+    }
+
+    fun setRecipesShared(shared: Boolean) {
+        viewModelScope.launch {
+            recipeRepository.setMyRecipesShared(shared)
+        }
     }
 }
