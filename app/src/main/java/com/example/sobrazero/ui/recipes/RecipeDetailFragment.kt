@@ -106,7 +106,11 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
 
             val row = ItemRecipeDetailIngredientBinding.inflate(layoutInflater, binding.listIngredients, false)
             row.tvName.text = getString(listIngredient.nameRes)
-            row.tvAmount.text = ingredient.amount
+            if (ingredient.amount.isBlank()) {
+                row.tvAmount.text = getString(R.string.recipe_no_amount)
+            } else {
+                row.tvAmount.text = ingredient.amount
+            }
 
             if (RecipeMatcher.isExpiring(ingredient.key, items)) {
                 showTag(row, R.string.tag_expiring, R.color.sz_red, R.color.sz_red_light, R.color.sz_red)

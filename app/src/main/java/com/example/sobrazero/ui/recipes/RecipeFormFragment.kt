@@ -220,7 +220,11 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
             if (listIngredient != null) {
                 row.tvName.text = getString(listIngredient.nameRes)
             }
-            row.tvAmount.text = ingredient.amount
+            if (ingredient.amount.isBlank()) {
+                row.tvAmount.text = getString(R.string.recipe_no_amount)
+            } else {
+                row.tvAmount.text = ingredient.amount
+            }
             row.btnRemove.setOnClickListener {
                 viewModel.removeIngredient(ingredient.key)
             }

@@ -130,6 +130,7 @@
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
+    <string name="recipe_no_amount">-</string>
     <string name="recipe_list_details">%1$d min · tens %2$d de %3$d</string>
     <string name="label_best_today">MELHOR ESCOLHA HOJE</string>
     <string name="label_have_home">Tens em casa</string>
