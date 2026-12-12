@@ -3,6 +3,7 @@ package com.example.sobrazero.data.repository
 import com.example.sobrazero.data.model.Recipe
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.toObjects
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 import java.util.Date
@@ -20,11 +21,28 @@ class RecipeRepository {
 
     suspend fun getAll(): List<Recipe>? {
         try {
-            val result = recipes
-                .orderBy("createdAt", Query.Direction.DESCENDING)
-                .get()
-                .await()
-            return result.toObjects(Recipe::class.java)
+            val sharedResult = recipes.whereEqualTo("shared", true).get().await()
+            val mineResult = recipes.whereEqualTo("authorId", currentUserId()).get().await()
+
+            val all = mutableListOf<Recipe>()
+            val ids = mutableListOf<String>()
+
+            // primeiro as publicas
+            for (recipe in sharedResult.toObjects(Recipe::class.java)){
+                ids.add(recipe.id)
+                all.add(recipe)
+            }
+
+            //depois as privadas
+            for (recipe in mineResult.toObjects(Recipe::class.java)) {
+                if (!ids.contains(recipe.id)){
+                    all.add(recipe)
+                }
+            }
+
+            // das mais recentes para as mais antigas
+            return all.sortedByDescending { it.createdAt }
+
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -67,6 +85,19 @@ class RecipeRepository {
 
     fun delete(id: String){
         recipes.document(id).delete()
+    }
+
+    suspend fun setMyRecipesShared(shared: Boolean) {
+        try {
+            val mine = recipes.whereEqualTo("authorId", currentUserId()).get().await()
+            for (document in mine.documents) {
+                document.reference.update("shared", shared)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // sem ligação
+        }
     }
 
     private fun keysOf(recipe: Recipe): List<String> {

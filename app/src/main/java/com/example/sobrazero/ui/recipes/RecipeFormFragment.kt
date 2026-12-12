@@ -6,6 +6,8 @@ import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -25,6 +27,19 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
 
     private var time = 30
     private var servings = 4
+    private var editing = false
+
+    private val pickImage =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) {
+                val text = RecipeImage.toText(requireContext(), uri)
+                if (text == null) {
+                    Toast.makeText(requireContext(), R.string.msg_image_error, Toast.LENGTH_SHORT).show()
+                } else {
+                    viewModel.setImage(text)
+                }
+            }
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -39,11 +54,31 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
 
         slideUp(binding.content)
 
+        var recipeId = ""
+        val args = arguments
+        if (args != null) {
+            recipeId = args.getString("recipeId", "")
+        }
+        if (recipeId.isNotEmpty()) {
+            editing = true
+            binding.tvTitle.text = getString(R.string.screen_edit_recipe)
+            binding.btnSave.text = getString(R.string.action_save_changes)
+            viewModel.load(recipeId)
+        }
+
         showTime(binding)
         showServings(binding)
 
         binding.btnClose.setOnClickListener {
             findNavController().popBackStack()
+        }
+
+        binding.btnPickImage.setOnClickListener {
+            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+
+        binding.btnRemoveImage.setOnClickListener {
+            viewModel.removeImage()
         }
 
         binding.btnTimeMinus.setOnClickListener {
@@ -108,10 +143,40 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
             updateSaveButton(binding)
         }
 
+        viewModel.image.observe(viewLifecycleOwner) { image ->
+            showImage(binding, image)
+        }
+
+        viewModel.recipeToFill.observe(viewLifecycleOwner) { recipe ->
+            if (recipe != null) {
+                binding.etTitle.setText(recipe.title)
+                binding.etDescription.setText(recipe.description)
+                time = recipe.timeMinutes
+                servings = recipe.servings
+                showTime(binding)
+                showServings(binding)
+                viewModel.clearRecipeToFill()
+            }
+        }
+
         viewModel.saved.observe(viewLifecycleOwner) { saved ->
             if (saved) {
                 showPublished()
             }
+        }
+    }
+
+    private fun showImage(binding: FragmentRecipeFormBinding, image: String) {
+        val bitmap = RecipeImage.toBitmap(image)
+        if (bitmap == null) {
+            binding.ivImage.visibility = View.GONE
+            binding.tvAddImage.visibility = View.VISIBLE
+            binding.btnRemoveImage.visibility = View.GONE
+        } else {
+            binding.ivImage.setImageBitmap(bitmap)
+            binding.ivImage.visibility = View.VISIBLE
+            binding.tvAddImage.visibility = View.GONE
+            binding.btnRemoveImage.visibility = View.VISIBLE
         }
     }
 
@@ -185,6 +250,11 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         val sheet = BottomSheetDialog(requireContext())
         val sheetBinding = SheetRecipePublishedBinding.inflate(layoutInflater)
         sheet.setContentView(sheetBinding.root)
+
+        if (editing) {
+            sheetBinding.tvTitle.text = getString(R.string.edited_title)
+            sheetBinding.tvMessage.text = getString(R.string.edited_message)
+        }
 
         sheetBinding.btnBack.setOnClickListener {
             sheet.dismiss()

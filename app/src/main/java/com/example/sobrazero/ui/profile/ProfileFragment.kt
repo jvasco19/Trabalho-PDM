@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
 import com.example.sobrazero.data.local.NotificationSettings
+import com.example.sobrazero.data.local.RecipeSettings
 import com.example.sobrazero.data.local.ThemeSettings
 import com.example.sobrazero.data.repository.AuthStatus
 import com.example.sobrazero.databinding.DialogChangeNameBinding
@@ -21,6 +22,7 @@ import com.example.sobrazero.notifications.ExpiryNotifications
 import com.example.sobrazero.ui.auth.authErrorMessage
 import com.example.sobrazero.ui.initials
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** Conta do utilizador */
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -79,6 +81,12 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         }
         binding.btnDaysPlus.setOnClickListener {
             changeDays(binding, 1)
+        }
+
+        // Visibilidade das receitas
+        showVisibility(binding)
+        binding.rowVisibility.setOnClickListener {
+            showVisibilityDialog(binding)
         }
 
         binding.btnChangeName.setOnClickListener {
@@ -179,6 +187,42 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             binding.tvDays.text = getString(R.string.notify_one_day)
         } else {
             binding.tvDays.text = getString(R.string.days_left, days)
+        }
+    }
+
+    // Receitas
+
+    private fun showVisibility(binding: FragmentProfileBinding) {
+        if (RecipeSettings.isShared(requireContext())) {
+            binding.tvVisibility.text = getString(R.string.visibility_public)
+        } else {
+            binding.tvVisibility.text = getString(R.string.visibility_private)
+        }
+    }
+
+    // escolher entre publicas e privadas
+    private fun showVisibilityDialog(binding: FragmentProfileBinding) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_visibility)
+            .setMessage(getString(R.string.visibility_current, binding.tvVisibility.text))
+            .setPositiveButton(R.string.visibility_public) { _, _ ->
+                chooseVisibility(binding, true)
+            }
+            .setNegativeButton(R.string.visibility_private) { _, _ ->
+                chooseVisibility(binding, false)
+            }
+            .show()
+    }
+
+    // guarda a escolha e muda tambem as receitas ja publicadas
+    private fun chooseVisibility(binding: FragmentProfileBinding, shared: Boolean) {
+        RecipeSettings.setShared(requireContext(), shared)
+        viewModel.setRecipesShared(shared)
+        showVisibility(binding)
+        if (shared) {
+            Toast.makeText(requireContext(), R.string.msg_recipes_now_public, Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(requireContext(), R.string.msg_recipes_now_private, Toast.LENGTH_SHORT).show()
         }
     }
 
