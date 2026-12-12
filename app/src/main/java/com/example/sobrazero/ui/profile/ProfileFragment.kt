@@ -11,12 +11,14 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
+import com.example.sobrazero.data.local.NotificationSettings
 import com.example.sobrazero.data.local.RecipeSettings
 import com.example.sobrazero.data.local.ThemeSettings
 import com.example.sobrazero.data.repository.AuthStatus
 import com.example.sobrazero.databinding.DialogChangeNameBinding
 import com.example.sobrazero.databinding.DialogChangePasswordBinding
 import com.example.sobrazero.databinding.FragmentProfileBinding
+import com.example.sobrazero.notifications.ExpiryNotifications
 import com.example.sobrazero.ui.auth.authErrorMessage
 import com.example.sobrazero.ui.initials
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -63,6 +65,25 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             chooseTheme(binding, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         }
 
+        binding.switchNotify.isChecked = NotificationSettings.isEnabled(requireContext())
+        binding.switchNotify.setOnCheckedChangeListener { _, checked ->
+            NotificationSettings.setEnabled(requireContext(), checked)
+            if (checked) {
+                ExpiryNotifications.schedule(requireContext())
+            } else {
+                ExpiryNotifications.cancel(requireContext())
+            }
+        }
+
+        showDays(binding)
+        binding.btnDaysMinus.setOnClickListener {
+            changeDays(binding, -1)
+        }
+        binding.btnDaysPlus.setOnClickListener {
+            changeDays(binding, 1)
+        }
+
+        // Visibilidade das receitas
         showVisibility(binding)
         binding.rowVisibility.setOnClickListener {
             showVisibilityDialog(binding)
@@ -147,6 +168,28 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             dialog2.dismiss()
     }
 
+    // Avisos
+
+    private fun changeDays(binding: FragmentProfileBinding, change: Int) {
+        var days = NotificationSettings.getDays(requireContext()) + change
+        if (days < NotificationSettings.MIN_DAYS)
+            days = NotificationSettings.MIN_DAYS
+        if (days > NotificationSettings.MAX_DAYS)
+            days = NotificationSettings.MAX_DAYS
+
+        NotificationSettings.setDays(requireContext(), days)
+        showDays(binding)
+    }
+
+    private fun showDays(binding: FragmentProfileBinding) {
+        val days = NotificationSettings.getDays(requireContext())
+        if (days == 1) {
+            binding.tvDays.text = getString(R.string.notify_one_day)
+        } else {
+            binding.tvDays.text = getString(R.string.days_left, days)
+        }
+    }
+
     // Receitas
 
     private fun showVisibility(binding: FragmentProfileBinding) {
@@ -182,7 +225,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             Toast.makeText(requireContext(), R.string.msg_recipes_now_private, Toast.LENGTH_SHORT).show()
         }
     }
-
 
     // Conta
     private fun showChangeNameDialog() {

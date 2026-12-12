@@ -98,6 +98,11 @@
     <string name="placeholder_new_password">Cria uma palavra-passe</string>
     <string name="placeholder_confirm_password">Repete a palavra-passe</string>
     <string name="action_forgot_password">Esqueci-me da palavra-passe</string>
+    <string name="reset_title">Recuperar palavra-passe</string>
+    <string name="reset_text">Escreve o email da tua conta. Vamos enviar um link para criares uma palavra-passe nova.</string>
+    <string name="action_send">Enviar</string>
+    <string name="msg_reset_sent">Se existir uma conta com este email, vais receber um link para criar uma palavra-passe nova.</string>
+    <string name="msg_email_empty">Escreve o teu email.</string>
     <string name="login_no_account">Ainda não tens conta? <b>Criar conta</b></string>
     <string name="register_has_account">Já tens conta? <b>Entrar</b></string>
     <string name="rule_min_length">8 caracteres</string>
@@ -122,7 +127,6 @@
     <string name="msg_password_short">Tem de ter pelo menos 8 caracteres.</string>
     <string name="msg_password_mismatch">As palavras-passe não coincidem.</string>
     <string name="msg_wrong_current_password">A palavra-passe atual está errada.</string>
-
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
@@ -189,6 +193,7 @@
     <string name="recipe_image">Foto da receita</string>
     <string name="msg_image_error">Não foi possível usar esta imagem.</string>
 
+
     <!-- Início -->
     <string name="home_date">%1$s, %2$d de %3$s</string>
     <string name="greeting_morning">Bom dia</string>
@@ -227,6 +232,7 @@
         <item>novembro</item>
         <item>dezembro</item>
     </string-array>
+
     <!-- Definições -->
     <string name="screen_settings">Definições</string>
     <string name="settings_appearance">Aparência</string>
@@ -239,7 +245,7 @@
     <string name="settings_notifications">Notificações</string>
     <string name="settings_notify_expiry">Avisos de validade</string>
     <string name="settings_notify_before">Avisar com antecedência</string>
-    <string name="notify_default_days">2 dias</string>
+    <string name="notify_default_days">7 dias</string>
     <string name="settings_recipes">Receitas</string>
     <string name="settings_visibility">Visibilidade</string>
     <string name="visibility_public">Públicas</string>
@@ -247,6 +253,7 @@
     <string name="stepper_plus">+</string>
     <string name="action_fewer_days">Menos um dia</string>
     <string name="action_more_days">Mais um dia</string>
+
     <!-- Novo alimento -->
     <string name="quick_3_days">3 dias</string>
     <string name="quick_1_week">1 semana</string>
@@ -256,4 +263,13 @@
     <string name="hint_ex_brand">Ex.: Marca do produto</string>
     <string name="hint_ex_quantity">Ex.: 4 × 120 g</string>
     <string name="hint_ex_category">Ex.: Laticínios</string>
+
+    <!-- Avisos de validade -->
+    <string name="notify_channel_name">Validade dos produtos</string>
+    <string name="notify_channel_description">Avisos de produtos quase a expirar</string>
+    <string name="notify_title">Produtos quase a expirar</string>
+    <string name="notify_text_one">%1$s está quase a expirar.</string>
+    <string name="notify_text_many">%1$d produtos estão quase a expirar: %2$s</string>
+    <string name="notify_one_day">1 dia</string>
+    <string name="msg_notify_permission_denied">Sem permissão, a app não pode enviar avisos.</string>
 </resources>

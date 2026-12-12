@@ -9,14 +9,14 @@ import java.time.LocalDate
 data class PantryItem(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val userId: String, // conta a que pertence
-    val name: String,
+    val userId: String = "", // conta a que pertence
+    val name: String = "",
     val brand: String? = null,
     val quantity: String? = null,
     val category: String? = null,
     val barcode: String? = null,
-    val ingredientKey: String? = null, // TODO: Preencher mais tarde
-    val expiryDate: Long,
+    val ingredientKey: String? = null,
+    val expiryDate: Long = 0,
     val addedAt: Long = System.currentTimeMillis()
 ) {
     fun daysLeft(): Long {
