@@ -66,6 +66,15 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         val items = viewModel.pantryItems.value ?: emptyList()
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
+        // foto da receita só aparece se a receita tiver uma
+        val bitmap = RecipeImage.toBitmap(recipe.image)
+        if (bitmap == null) {
+            binding.ivRecipeImage.visibility = View.GONE
+        } else {
+            binding.ivRecipeImage.setImageBitmap(bitmap)
+            binding.ivRecipeImage.visibility = View.VISIBLE
+        }
+
         binding.tvDetailTitle.text = recipe.title
 
         if (recipe.description.isBlank()) {

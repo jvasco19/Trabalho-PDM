@@ -36,6 +36,18 @@
             android:paddingTop="24dp"
             android:paddingBottom="24dp">
 
+            <!-- foto da receita -->
+            <ImageView
+                android:id="@+id/ivRecipeImage"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_form"
+                android:clipToOutline="true"
+                android:contentDescription="@string/recipe_image"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/tvDetailTitle"
                 android:layout_width="match_parent"

@@ -20,5 +20,6 @@ data class Recipe(
     val authorId: String = "",
     val authorName: String = "",
     val createdAt: Date? = null,
-    val shared: Boolean = true
+    val shared: Boolean = true,
+    val image: String = ""
 )

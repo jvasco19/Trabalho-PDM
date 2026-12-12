@@ -22,6 +22,9 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
     private val _steps = MutableLiveData<List<String>>(emptyList())
     val steps: LiveData<List<String>> = _steps
 
+    private val _image = MutableLiveData("")
+    val image: LiveData<String> = _image
+
     private val _recipeToFill = MutableLiveData<Recipe?>(null)
     val recipeToFill: LiveData<Recipe?> = _recipeToFill
 
@@ -50,6 +53,14 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
 
     fun clearRecipeToFill(){
         _recipeToFill.value = null
+    }
+
+    fun setImage(text: String) {
+        _image.value = text
+    }
+
+    fun removeImage() {
+        _image.value = ""
     }
 
     fun addIngredient(key: String, amount: String): Boolean {
