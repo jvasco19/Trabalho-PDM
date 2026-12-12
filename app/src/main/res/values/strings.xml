@@ -126,7 +126,12 @@
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
-    <string name="recipe_list_details">%1$d min - Tens %2$d de %3$d</string>
+    <string name="recipe_list_details">%1$d min · tens %2$d de %3$d</string>
+    <string name="label_best_today">MELHOR ESCOLHA HOJE</string>
+    <string name="label_have_home">Tens em casa</string>
+    <string name="recipe_have_count">%1$d de %2$d ingredientes</string>
+    <string name="recipe_saves_expiring">Salva %1$d a expirar</string>
+    <string name="recipes_also">Também podes fazer</string>
     <string name="recipes_empty">Ainda não há receitas.</string>
     <string name="msg_recipes_error">Não foi possível carregar as receitas.</string>
     <string name="msg_recipe_not_found">Receita não encontrada.</string>
