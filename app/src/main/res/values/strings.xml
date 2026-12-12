@@ -119,7 +119,6 @@
     <string name="msg_password_mismatch">As palavras-passe não coincidem.</string>
     <string name="msg_wrong_current_password">A palavra-passe atual está errada.</string>
 
-
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
     <string name="recipe_list_details">%1$d min - Tens %2$d de %3$d</string>
@@ -156,6 +155,7 @@
     <string name="tag_expiring">A EXPIRAR</string>
     <string name="tag_have">TENS</string>
     <string name="tag_missing">FALTA</string>
+
     <!-- Início -->
     <string name="home_date">%1$s, %2$d de %3$s</string>
     <string name="greeting_morning">Bom dia</string>
@@ -194,6 +194,7 @@
         <item>novembro</item>
         <item>dezembro</item>
     </string-array>
+
     <!-- Definições -->
     <string name="screen_settings">Definições</string>
     <string name="settings_appearance">Aparência</string>
@@ -206,7 +207,7 @@
     <string name="settings_notifications">Notificações</string>
     <string name="settings_notify_expiry">Avisos de validade</string>
     <string name="settings_notify_before">Avisar com antecedência</string>
-    <string name="notify_default_days">2 dias</string>
+    <string name="notify_default_days">7 dias</string>
     <string name="settings_recipes">Receitas</string>
     <string name="settings_visibility">Visibilidade</string>
     <string name="visibility_public">Públicas</string>
@@ -214,6 +215,7 @@
     <string name="stepper_plus">+</string>
     <string name="action_fewer_days">Menos um dia</string>
     <string name="action_more_days">Mais um dia</string>
+
     <!-- Novo alimento -->
     <string name="quick_3_days">3 dias</string>
     <string name="quick_1_week">1 semana</string>
@@ -223,4 +225,13 @@
     <string name="hint_ex_brand">Ex.: Marca do produto</string>
     <string name="hint_ex_quantity">Ex.: 4 × 120 g</string>
     <string name="hint_ex_category">Ex.: Laticínios</string>
+
+    <!-- Avisos de validade -->
+    <string name="notify_channel_name">Validade dos produtos</string>
+    <string name="notify_channel_description">Avisos de produtos quase a expirar</string>
+    <string name="notify_title">Produtos quase a expirar</string>
+    <string name="notify_text_one">%1$s está quase a expirar.</string>
+    <string name="notify_text_many">%1$d produtos estão quase a expirar: %2$s</string>
+    <string name="notify_one_day">1 dia</string>
+    <string name="msg_notify_permission_denied">Sem permissão, a app não pode enviar avisos.</string>
 </resources>
