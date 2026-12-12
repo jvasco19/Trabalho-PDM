@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.widget.doAfterTextChanged
@@ -12,11 +13,13 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
+import com.example.sobrazero.data.local.NotificationSettings
 import com.example.sobrazero.data.local.ThemeSettings
 import com.example.sobrazero.data.repository.AuthStatus
 import com.example.sobrazero.databinding.DialogChangeNameBinding
 import com.example.sobrazero.databinding.DialogChangePasswordBinding
 import com.example.sobrazero.databinding.FragmentProfileBinding
+import com.example.sobrazero.notifications.ExpiryNotifications
 import com.example.sobrazero.ui.auth.authErrorMessage
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -30,6 +33,19 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private var nameBinding: DialogChangeNameBinding? = null
     private var passwordDialog: AlertDialog? = null
     private var passwordBinding: DialogChangePasswordBinding? = null
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) {
+                NotificationSettings.setEnabled(requireContext(), false)
+                ExpiryNotifications.cancel(requireContext())
+                val currentView = view
+                if (currentView != null) {
+                    FragmentProfileBinding.bind(currentView).switchNotify.isChecked = false
+                }
+                Toast.makeText(requireContext(), R.string.msg_notify_permission_denied, Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -59,6 +75,24 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
         binding.optionSystem.setOnClickListener {
             chooseTheme(binding, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        }
+
+        binding.switchNotify.isChecked = NotificationSettings.isEnabled(requireContext())
+        binding.switchNotify.setOnCheckedChangeListener { _, checked ->
+            NotificationSettings.setEnabled(requireContext(), checked)
+            if (checked) {
+                ExpiryNotifications.schedule(requireContext())
+            } else {
+                ExpiryNotifications.cancel(requireContext())
+            }
+        }
+
+        showDays(binding)
+        binding.btnDaysMinus.setOnClickListener {
+            changeDays(binding, -1)
+        }
+        binding.btnDaysPlus.setOnClickListener {
+            changeDays(binding, 1)
         }
 
         binding.btnChangeName.setOnClickListener {
@@ -140,6 +174,29 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             dialog2.dismiss()
     }
 
+    // Avisos
+
+    private fun changeDays(binding: FragmentProfileBinding, change: Int) {
+        var days = NotificationSettings.getDays(requireContext()) + change
+        if (days < NotificationSettings.MIN_DAYS)
+            days = NotificationSettings.MIN_DAYS
+        if (days > NotificationSettings.MAX_DAYS)
+            days = NotificationSettings.MAX_DAYS
+
+        NotificationSettings.setDays(requireContext(), days)
+        showDays(binding)
+    }
+
+    private fun showDays(binding: FragmentProfileBinding) {
+        val days = NotificationSettings.getDays(requireContext())
+        if (days == 1) {
+            binding.tvDays.text = getString(R.string.notify_one_day)
+        } else {
+            binding.tvDays.text = getString(R.string.days_left, days)
+        }
+    }
+
+    // Conta
     private fun showChangeNameDialog() {
         val dialogBinding = DialogChangeNameBinding.inflate(layoutInflater)
         val user = viewModel.user.value

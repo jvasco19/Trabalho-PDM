@@ -21,6 +21,10 @@ class PantryRepository(context: Context) {
         return dao.getAll(userId())
     }
 
+    suspend fun getAllOnce(): List<PantryItem> {
+        return dao.getAllOnce(userId())
+    }
+
     suspend fun getById(id: Long): PantryItem? {
         return dao.getById(id)
     }

@@ -14,6 +14,9 @@ interface PantryDao {
     @Query("SELECT * FROM pantry_item WHERE userId = :userId ORDER BY expiryDate ASC")
     fun getAll(userId: String): LiveData<List<PantryItem>>
 
+    @Query("SELECT * FROM pantry_item WHERE userId = :userId ORDER BY expiryDate ASC")
+    suspend fun getAllOnce(userId: String): List<PantryItem>
+
     @Query("SELECT * FROM pantry_item WHERE id = :id")
     suspend fun getById(id: Long): PantryItem?
 
