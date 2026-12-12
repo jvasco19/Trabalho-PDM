@@ -51,9 +51,9 @@
 
     <!-- Despensa -->
     <string name="hint_search_food">Procurar alimento</string>
-    <string name="filter_all">Todos (%1$d)</string>
-    <string name="filter_soon">Próximos 7 dias (%1$d)</string>
-    <string name="filter_later">Mais tarde (%1$d)</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_soon">Próximos 7 dias</string>
+    <string name="filter_later">Mais tarde</string>
     <string name="section_expired">EXPIRADOS</string>
     <string name="section_soon">PRÓXIMOS 7 DIAS</string>
     <string name="section_later">MAIS TARDE</string>
@@ -149,4 +149,62 @@
     <string name="published_title">Receita publicada</string>
     <string name="published_message">A receita foi publicada e já se encontra disponível na lista de receitas.</string>
     <string name="action_back_to_recipes">Voltar às receitas</string>
+    <!-- Início -->
+    <string name="home_date">%1$s, %2$d de %3$s</string>
+    <string name="greeting_morning">Bom dia</string>
+    <string name="greeting_afternoon">Boa tarde</string>
+    <string name="greeting_evening">Boa noite</string>
+    <string name="greeting_with_name">%1$s, %2$s</string>
+    <string name="home_expiring_one">alimento expira\nnos próximos 7 dias</string>
+    <string name="home_expiring_many">alimentos expiram\nnos próximos 7 dias</string>
+    <string name="home_see_recipes">Ver receitas</string>
+    <string name="home_section_expiring">A expirar</string>
+    <string name="home_see_pantry">Ver despensa</string>
+    <string name="home_nothing_expiring">Nada a expirar nos próximos 7 dias.</string>
+    <string name="expiring_today">Hoje</string>
+    <string name="expiring_tomorrow">Amanhã</string>
+    <string name="expiring_in_days">Em %1$d dias</string>
+    <string-array name="weekdays">
+        <item>Segunda</item>
+        <item>Terça</item>
+        <item>Quarta</item>
+        <item>Quinta</item>
+        <item>Sexta</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <string-array name="months_long">
+        <item>janeiro</item>
+        <item>fevereiro</item>
+        <item>março</item>
+        <item>abril</item>
+        <item>maio</item>
+        <item>junho</item>
+        <item>julho</item>
+        <item>agosto</item>
+        <item>setembro</item>
+        <item>outubro</item>
+        <item>novembro</item>
+        <item>dezembro</item>
+    </string-array>
+    <!-- Definições -->
+    <string name="screen_settings">Definições</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_account">Conta</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="action_change_name">Alterar nome</string>
+    <string name="action_change_password">Alterar palavra-passe</string>
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_notify_expiry">Avisos de validade</string>
+    <string name="settings_notify_before">Avisar com antecedência</string>
+    <string name="notify_default_days">2 dias</string>
+    <string name="settings_recipes">Receitas</string>
+    <string name="settings_visibility">Visibilidade</string>
+    <string name="visibility_public">Públicas</string>
+    <string name="stepper_minus">−</string>
+    <string name="stepper_plus">+</string>
+    <string name="action_fewer_days">Menos um dia</string>
+    <string name="action_more_days">Mais um dia</string>
 </resources>

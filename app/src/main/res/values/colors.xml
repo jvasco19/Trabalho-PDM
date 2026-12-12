@@ -15,7 +15,6 @@
     <color name="sz_text_secondary">#5F6B64</color>
     <color name="sz_hint">#8A938C</color>
     <color name="sz_border">#CDD1C4</color>
-    <color name="sz_on_lime">#14231A</color>
     <color name="sz_red">#B3261E</color>
     <color name="sz_red_light">#FBE1DD</color>
     <color name="sz_amber">#8A6100</color>
@@ -27,4 +26,5 @@
     <color name="sz_hero_plate">#FFFFFF</color>
     <color name="sz_hero_plate_rim">#E4E0D6</color>
     <color name="sz_hero_fork">#9EA5A0</color>
+    <color name="sz_on_lime">#17221C</color>
 </resources>

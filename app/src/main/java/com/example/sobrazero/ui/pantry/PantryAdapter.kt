@@ -68,9 +68,33 @@ class PantryAdapter(
 
         if (holder is ItemHolder) {
             val item = row.item
-            if (item != null)
+            if (item != null) {
                 bindItem(holder.binding, item)
+                holder.binding.root.setBackgroundResource(cardBackground(position))
+            }
         }
+    }
+    private fun cardBackground(position: Int): Int {
+        var isFirst = false
+        if (position == 0 || rows[position - 1].item == null) {
+            isFirst = true
+        }
+
+        var isLast = false
+        if (position == rows.size - 1 || rows[position + 1].item == null) {
+            isLast = true
+        }
+
+        if (isFirst && isLast) {
+            return R.drawable.bg_card
+        }
+        if (isFirst) {
+            return R.drawable.bg_card_top
+        }
+        if (isLast) {
+            return R.drawable.bg_card_bottom
+        }
+        return R.drawable.bg_card_middle
     }
 
     private fun bindItem(binding: ItemPantryBinding, item: PantryItem) {
@@ -93,7 +117,7 @@ class PantryAdapter(
         val days = item.daysLeft()
         binding.tvDaysLeft.text = daysText(context, days)
 
-        var textColor = R.color.sz_green_dark
+        var textColor = R.color.sz_green_text
         var backgroundColor = R.color.sz_green_light
         if (days <= 2) {
             textColor = R.color.sz_red
