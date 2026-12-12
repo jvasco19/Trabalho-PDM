@@ -8,15 +8,391 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="16dp">
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- foto da receita -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@color/sz_green_light">
+
+            <ImageView
+                android:id="@+id/ivImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvAddImage"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="38dp"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="@color/sz_surface"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="18dp"
+                android:text="@string/action_add_photo"
+                android:textColor="@color/sz_green_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_plus" />
+        </FrameLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/btnPickImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="262dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/action_add_photo"
+                    android:focusable="true" />
+
+                <LinearLayout
+                    android:id="@+id/content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_sheet_top"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="26dp"
+                    android:paddingBottom="24dp">
+
+                    <EditText
+                        android:id="@+id/etTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="@string/hint_recipe_title"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences"
+                        android:letterSpacing="-0.025"
+                        android:padding="0dp"
+                        android:textColor="@color/sz_text"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@null"
+                        android:hint="@string/hint_recipe_description"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences"
+                        android:maxLength="80"
+                        android:padding="0dp"
+                        android:textColor="@color/sz_text_secondary"
+                        android:textSize="15sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_form"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:minHeight="60dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="10dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/label_time"
+                                android:textColor="@color/sz_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_soft"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:padding="2dp">
+
+                                <TextView
+                                    android:id="@+id/btnTimeMinus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_icon_button"
+                                    android:clickable="true"
+                                    android:contentDescription="@string/action_less_time"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:stateListAnimator="@animator/press_scale"
+                                    android:text="@string/stepper_minus"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="18sp" />
+
+                                <TextView
+                                    android:id="@+id/tvTime"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:minWidth="64dp"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btnTimePlus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_icon_button"
+                                    android:clickable="true"
+                                    android:contentDescription="@string/action_more_time"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:stateListAnimator="@animator/press_scale"
+                                    android:text="@string/stepper_plus"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="18sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/sz_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:minHeight="60dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="10dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/label_servings"
+                                android:textColor="@color/sz_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_soft"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:padding="2dp">
+
+                                <TextView
+                                    android:id="@+id/btnServingsMinus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_icon_button"
+                                    android:clickable="true"
+                                    android:contentDescription="@string/action_less_servings"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:stateListAnimator="@animator/press_scale"
+                                    android:text="@string/stepper_minus"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="18sp" />
+
+                                <TextView
+                                    android:id="@+id/tvServings"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:minWidth="64dp"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btnServingsPlus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_icon_button"
+                                    android:clickable="true"
+                                    android:contentDescription="@string/action_more_servings"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:stateListAnimator="@animator/press_scale"
+                                    android:text="@string/stepper_plus"
+                                    android:textColor="@color/sz_text"
+                                    android:textSize="18sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/recipe_ingredients"
+                        android:textColor="@color/sz_text"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_form"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/listIngredients"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="8dp">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/dropdownIngredient"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:completionThreshold="1"
+                                android:hint="@string/hint_ingredient"
+                                android:importantForAutofill="no"
+                                android:inputType="textCapSentences"
+                                android:padding="0dp"
+                                android:popupBackground="@drawable/bg_form"
+                                android:textColor="@color/sz_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <EditText
+                                android:id="@+id/etAmount"
+                                android:layout_width="96dp"
+                                android:layout_height="36dp"
+                                android:layout_marginStart="10dp"
+                                android:background="@drawable/bg_pill_soft"
+                                android:gravity="center"
+                                android:hint="@string/hint_amount"
+                                android:importantForAutofill="no"
+                                android:inputType="text"
+                                android:paddingHorizontal="10dp"
+                                android:textColor="@color/sz_text"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/sz_divider" />
+
+                        <TextView
+                            android:id="@+id/btnAddIngredient"
+                            android:layout_width="match_parent"
+                            android:layout_height="54dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:drawablePadding="8dp"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/action_add_ingredient"
+                            android:textColor="@color/sz_green_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:drawableStartCompat="@drawable/ic_plus" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/recipe_preparation"
+                        android:textColor="@color/sz_text"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/listSteps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <EditText
+                        android:id="@+id/etStep"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_form"
+                        android:gravity="top"
+                        android:hint="@string/hint_step"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:lineSpacingMultiplier="1.2"
+                        android:minLines="3"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="14dp"
+                        android:textColor="@color/sz_text"
+                        android:textSize="15sp" />
+
+                    <FrameLayout
+                        android:id="@+id/btnAddStep"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_dashed"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:stateListAnimator="@animator/press_scale">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/action_add_step"
+                            android:textColor="@color/sz_green_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:drawableStartCompat="@drawable/ic_plus" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
 
         <ImageButton
             android:id="@+id/btnClose"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_icon_button"
             android:contentDescription="@string/action_close"
             android:src="@drawable/ic_close"
@@ -25,394 +401,37 @@
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:layout_height="36dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="@color/sz_surface"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
             android:text="@string/screen_new_recipe"
             android:textColor="@color/sz_text"
-            android:textSize="18sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnRemoveImage"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="@color/sz_surface"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="@string/action_remove_photo"
+            android:textColor="@color/sz_red"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </FrameLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <LinearLayout
-            android:id="@+id/content"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="20dp"
-            android:paddingTop="24dp"
-            android:paddingBottom="24dp">
-
-            <EditText
-                android:id="@+id/etTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@null"
-                android:hint="@string/hint_recipe_title"
-                android:importantForAutofill="no"
-                android:inputType="textCapSentences"
-                android:letterSpacing="-0.025"
-                android:padding="0dp"
-                android:textColor="@color/sz_text"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="@null"
-                android:hint="@string/hint_recipe_description"
-                android:importantForAutofill="no"
-                android:inputType="textCapSentences"
-                android:maxLength="80"
-                android:padding="0dp"
-                android:textColor="@color/sz_text_secondary"
-                android:textSize="15sp" />
-
-            <!-- foto da receita -->
-            <FrameLayout
-                android:id="@+id/btnPickImage"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_form"
-                android:clickable="true"
-                android:clipToOutline="true"
-                android:contentDescription="@string/action_add_photo"
-                android:focusable="true"
-                android:stateListAnimator="@animator/press_scale">
-
-                <ImageView
-                    android:id="@+id/ivImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="centerCrop"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/tvAddImage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:drawablePadding="8dp"
-                    android:gravity="center_vertical"
-                    android:text="@string/action_add_photo"
-                    android:textColor="@color/sz_green_text"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:drawableStartCompat="@drawable/ic_plus" />
-
-                <TextView
-                    android:id="@+id/btnRemoveImage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_gravity="end|bottom"
-                    android:layout_margin="10dp"
-                    android:background="@drawable/bg_pill"
-                    android:backgroundTint="@color/sz_surface"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:paddingHorizontal="14dp"
-                    android:text="@string/action_remove_photo"
-                    android:textColor="@color/sz_red"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-            </FrameLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_form"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="60dp"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/label_time"
-                        android:textColor="@color/sz_text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pill_soft"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="2dp">
-
-                        <TextView
-                            android:id="@+id/btnTimeMinus"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_icon_button"
-                            android:clickable="true"
-                            android:contentDescription="@string/action_less_time"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/stepper_minus"
-                            android:textColor="@color/sz_text"
-                            android:textSize="18sp" />
-
-                        <TextView
-                            android:id="@+id/tvTime"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:minWidth="64dp"
-                            android:textColor="@color/sz_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/btnTimePlus"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_icon_button"
-                            android:clickable="true"
-                            android:contentDescription="@string/action_more_time"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/stepper_plus"
-                            android:textColor="@color/sz_text"
-                            android:textSize="18sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/sz_divider" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="60dp"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/label_servings"
-                        android:textColor="@color/sz_text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pill_soft"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="2dp">
-
-                        <TextView
-                            android:id="@+id/btnServingsMinus"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_icon_button"
-                            android:clickable="true"
-                            android:contentDescription="@string/action_less_servings"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/stepper_minus"
-                            android:textColor="@color/sz_text"
-                            android:textSize="18sp" />
-
-                        <TextView
-                            android:id="@+id/tvServings"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:minWidth="64dp"
-                            android:textColor="@color/sz_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/btnServingsPlus"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_icon_button"
-                            android:clickable="true"
-                            android:contentDescription="@string/action_more_servings"
-                            android:focusable="true"
-                            android:gravity="center"
-                            android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/stepper_plus"
-                            android:textColor="@color/sz_text"
-                            android:textSize="18sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/recipe_ingredients"
-                android:textColor="@color/sz_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_form"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/listIngredients"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp">
-
-                    <AutoCompleteTextView
-                        android:id="@+id/dropdownIngredient"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:background="@null"
-                        android:completionThreshold="1"
-                        android:hint="@string/hint_ingredient"
-                        android:importantForAutofill="no"
-                        android:inputType="textCapSentences"
-                        android:padding="0dp"
-                        android:popupBackground="@drawable/bg_form"
-                        android:textColor="@color/sz_text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/etAmount"
-                        android:layout_width="96dp"
-                        android:layout_height="36dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_soft"
-                        android:gravity="center"
-                        android:hint="@string/hint_amount"
-                        android:importantForAutofill="no"
-                        android:inputType="text"
-                        android:paddingHorizontal="10dp"
-                        android:textColor="@color/sz_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/sz_divider" />
-
-                <TextView
-                    android:id="@+id/btnAddIngredient"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:drawablePadding="8dp"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp"
-                    android:text="@string/action_add_ingredient"
-                    android:textColor="@color/sz_green_text"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:drawableStartCompat="@drawable/ic_plus" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/recipe_preparation"
-                android:textColor="@color/sz_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/listSteps"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
-            <EditText
-                android:id="@+id/etStep"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_form"
-                android:gravity="top"
-                android:hint="@string/hint_step"
-                android:importantForAutofill="no"
-                android:inputType="textCapSentences|textMultiLine"
-                android:lineSpacingMultiplier="1.2"
-                android:minLines="3"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="14dp"
-                android:textColor="@color/sz_text"
-                android:textSize="15sp" />
-
-            <FrameLayout
-                android:id="@+id/btnAddStep"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_dashed"
-                android:clickable="true"
-                android:focusable="true"
-                android:stateListAnimator="@animator/press_scale">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:drawablePadding="8dp"
-                    android:gravity="center_vertical"
-                    android:text="@string/action_add_step"
-                    android:textColor="@color/sz_green_text"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:drawableStartCompat="@drawable/ic_plus" />
-            </FrameLayout>
-        </LinearLayout>
-    </ScrollView>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSave"

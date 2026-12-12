@@ -63,6 +63,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
             editing = true
             binding.tvTitle.text = getString(R.string.screen_edit_recipe)
             binding.btnSave.text = getString(R.string.action_save_changes)
+            binding.btnSave.setIconResource(R.drawable.ic_check)
             viewModel.load(recipeId)
         }
 

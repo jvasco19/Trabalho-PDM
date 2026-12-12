@@ -10,6 +10,7 @@ import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
 import com.example.sobrazero.data.repository.AuthRepository
 import com.example.sobrazero.databinding.FragmentHomeBinding
+import com.example.sobrazero.ui.recipes.RecipeImage
 import com.example.sobrazero.ui.recipes.RecipeMatcher
 import java.time.LocalDate
 import java.time.LocalTime
@@ -97,6 +98,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val total = RecipeMatcher.countKnown(recipe)
         val saves = RecipeMatcher.countExpiring(recipe, items)
 
+        RecipeImage.show(recipe.image, binding.ivTodayImage, binding.ivTodayIcon)
         binding.tvTodayTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
         binding.tvTodayName.text = recipe.title
         if (saves > 0) {
