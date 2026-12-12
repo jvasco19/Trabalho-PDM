@@ -19,12 +19,5 @@
     <color name="sz_red_light">#FBE1DD</color>
     <color name="sz_amber">#8A6100</color>
     <color name="sz_amber_light">#FCEFC7</color>
-    <color name="sz_tag_expiring">#FCEFC7</color>
-    <color name="sz_tag_expiring_text">#8A6100</color>
-    <color name="sz_hero_table">#C99A6B</color>
-    <color name="sz_hero_line">#B7875A</color>
-    <color name="sz_hero_plate">#FFFFFF</color>
-    <color name="sz_hero_plate_rim">#E4E0D6</color>
-    <color name="sz_hero_fork">#9EA5A0</color>
     <color name="sz_on_lime">#17221C</color>
 </resources>

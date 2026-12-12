@@ -108,22 +108,11 @@
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
-    <string name="recipe_steps">Passos</string>
     <string name="recipe_list_details">%1$d min - Tens %2$d de %3$d</string>
     <string name="recipes_empty">Ainda não há receitas.</string>
     <string name="msg_recipes_error">Não foi possível carregar as receitas.</string>
-    <string name="recipe_detail_info">%1$d min - %2$d doses - por %3$s</string>
-    <string name="recipe_ingredient_have">✓ %1$s - %2$s</string>
-    <string name="recipe_ingredient_missing">✗ %1$s - %2$s</string>
-    <string name="recipe_step">%1$d. %2$s</string>
     <string name="msg_recipe_not_found">Receita não encontrada.</string>
     <string name="action_share_recipe">Partilhar receita</string>
-    <string name="action_favorite">Adicionar aos favoritos</string>
-    <string name="recipe_label_time">Tempo</string>
-    <string name="recipe_label_difficulty">Dificuldade</string>
-    <string name="recipe_label_saves">Salva</string>
-    <string name="recipe_no_value">—</string>
-    <string name="action_cooked">Cozinhei esta receita</string>
     <string name="screen_new_recipe">Nova receita</string>
     <string name="hint_recipe_title">Nome da receita</string>
     <string name="hint_recipe_description">Descrição (opcional)</string>
@@ -149,6 +138,12 @@
     <string name="published_title">Receita publicada</string>
     <string name="published_message">A receita foi publicada e já se encontra disponível na lista de receitas.</string>
     <string name="action_back_to_recipes">Voltar às receitas</string>
+    <string name="label_saves">Salva</string>
+    <string name="recipe_saves_one">1 alimento</string>
+    <string name="recipe_saves_many">%1$d alimentos</string>
+    <string name="tag_expiring">A EXPIRAR</string>
+    <string name="tag_have">TENS</string>
+    <string name="tag_missing">FALTA</string>
     <!-- Início -->
     <string name="home_date">%1$s, %2$d de %3$s</string>
     <string name="greeting_morning">Bom dia</string>

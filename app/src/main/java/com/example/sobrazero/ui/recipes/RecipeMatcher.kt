@@ -53,4 +53,13 @@ object RecipeMatcher {
         }
         return count
     }
+
+    fun isExpiring(key: String, items: List<PantryItem>): Boolean {
+        for (item in items) {
+            val days = item.daysLeft()
+            if (item.ingredientKey == key && days >= 0 && days <= EXPIRING_DAYS)
+                return true
+        }
+        return false
+    }
 }
