@@ -31,6 +31,24 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             findNavController().navigate(R.id.action_recipes_to_form)
         }
 
+        selectFilter(binding, binding.filterSuggestions)
+
+        binding.filterSuggestions.setOnClickListener {
+            selectFilter(binding, binding.filterSuggestions)
+        }
+
+        binding.filterOfficial.setOnClickListener {
+            selectFilter(binding, binding.filterOfficial)
+        }
+
+        binding.filterCommunity.setOnClickListener {
+            selectFilter(binding, binding.filterCommunity)
+        }
+
+        binding.filterMine.setOnClickListener {
+            selectFilter(binding, binding.filterMine)
+        }
+
         binding.recipeList.layoutManager = LinearLayoutManager(requireContext())
         binding.recipeList.adapter = adapter
 
@@ -55,6 +73,13 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     override fun onResume() {
         super.onResume()
         viewModel.load()
+    }
+
+    private fun selectFilter(binding: FragmentRecipesBinding, filter: View) {
+        binding.filterSuggestions.isSelected = filter == binding.filterSuggestions
+        binding.filterOfficial.isSelected = filter == binding.filterOfficial
+        binding.filterCommunity.isSelected = filter == binding.filterCommunity
+        binding.filterMine.isSelected = filter == binding.filterMine
     }
 
     private fun updateScreen(binding: FragmentRecipesBinding, adapter: RecipeAdapter) {

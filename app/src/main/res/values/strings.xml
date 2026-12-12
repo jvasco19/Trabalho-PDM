@@ -54,6 +54,10 @@
     <string name="filter_all">Todos</string>
     <string name="filter_soon">Próximos 7 dias</string>
     <string name="filter_later">Mais tarde</string>
+    <string name="filter_suggestions">Sugestões</string>
+    <string name="filter_official">Oficiais</string>
+    <string name="filter_community">Comunidade</string>
+    <string name="filter_mine">Minhas receitas</string>
     <string name="section_expired">EXPIRADOS</string>
     <string name="section_soon">PRÓXIMOS 7 DIAS</string>
     <string name="section_later">MAIS TARDE</string>
