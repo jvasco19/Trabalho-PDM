@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Size
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
@@ -12,6 +13,8 @@ import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -39,6 +42,7 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
     // o ML Kit pode ler o mesmo código em várias imagens seguidas:
     // com isto só navegamos na primeira vez
     private var alreadyFound = false
+    private var lastCode = ""
 
     // pede a permissão da câmara e recebe a resposta do utilizador
     private val requestCameraPermission =
@@ -59,6 +63,7 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
         barcodeScanner = createBarcodeScanner()
         isScreenOpen = true
         alreadyFound = false
+        lastCode = ""
 
         binding.btnClose.setOnClickListener {
             findNavController().popBackStack()
@@ -102,8 +107,7 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
         optionsBuilder.setBarcodeFormats(
             Barcode.FORMAT_EAN_13,
             Barcode.FORMAT_EAN_8,
-            Barcode.FORMAT_UPC_A,
-            Barcode.FORMAT_UPC_E
+            Barcode.FORMAT_UPC_A
         )
         val options = optionsBuilder.build()
         return BarcodeScanning.getClient(options)
@@ -136,6 +140,12 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
         //    KEEP_ONLY_LATEST = se o ML Kit estiver ocupado, as imagens antigas são deitadas fora
         val analysisBuilder = ImageAnalysis.Builder()
         analysisBuilder.setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+        val resolution = ResolutionSelector.Builder()
+            .setResolutionStrategy(
+                ResolutionStrategy(Size(1280, 720), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)
+            )
+            .build()
+        analysisBuilder.setResolutionSelector(resolution)
         val analysis = analysisBuilder.build()
         analysis.setAnalyzer(mainExecutor) { imageProxy ->
             analyzeImage(imageProxy)
@@ -199,8 +209,12 @@ class ScannerFragment : Fragment(R.layout.fragment_scanner) {
         for (barcode in barcodes) {
             val code = barcode.rawValue
             if (code != null && code.isNotEmpty()) {
-                alreadyFound = true
-                openAddProduct(code)
+                if (code == lastCode) {
+                    alreadyFound = true
+                    openAddProduct(code)
+                } else {
+                    lastCode = code
+                }
                 return
             }
         }
