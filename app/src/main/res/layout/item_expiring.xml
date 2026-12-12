@@ -22,26 +22,33 @@
         android:textStyle="bold"
         tools:text="Amanhã" />
 
-    <TextView
-        android:id="@+id/tvName"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:ellipsize="end"
-        android:maxLines="2"
-        android:textColor="@color/sz_text"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        tools:text="Iogurte natural" />
+        android:minHeight="62dp"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvQuantity"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="@color/sz_text_secondary"
-        android:textSize="14sp"
-        tools:text="4 × 120 g" />
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/sz_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Iogurte natural" />
+
+        <TextView
+            android:id="@+id/tvQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/sz_text_secondary"
+            android:textSize="14sp"
+            tools:text="4 × 120 g" />
+    </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progress"

@@ -10,8 +10,6 @@ import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.data.repository.PantryRepository
 import com.example.sobrazero.data.repository.RecipeRepository
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import kotlin.random.Random
 
 class RecipesViewModel(application: Application) : AndroidViewModel(application) {
     private val recipeRepository = RecipeRepository()
@@ -59,30 +57,6 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
         _recipes.value = newList
     }
 
-    fun suggestions(recipes: List<Recipe>, items: List<PantryItem>): List<Recipe> {
-        val pantryKeys = RecipeMatcher.pantryKeys(items)
-
-        val withPantry = mutableListOf<Recipe>()
-        val others = mutableListOf<Recipe>()
-        for (recipe in recipes) {
-            if (RecipeMatcher.countHave(recipe, pantryKeys) > 0) {
-                withPantry.add(recipe)
-            } else {
-                others.add(recipe)
-            }
-        }
-
-        val sorted = withPantry.sortedWith(
-            compareByDescending<Recipe> { RecipeMatcher.countExpiring(it, items) }
-                .thenByDescending { haveShare(it, pantryKeys) }
-                .thenBy { it.timeMinutes }
-        )
-
-        val shuffled = others.shuffled(Random(LocalDate.now().toEpochDay()))
-
-        return sorted + shuffled
-    }
-
     fun official(recipes: List<Recipe>): List<Recipe> {
         val result = mutableListOf<Recipe>()
         for (recipe in recipes) {
@@ -113,13 +87,5 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
             }
         }
         return result
-    }
-
-    private fun haveShare(recipe: Recipe, pantryKeys: Set<String>): Double {
-        val total = RecipeMatcher.countKnown(recipe)
-        if (total == 0) {
-            return 0.0
-        }
-        return RecipeMatcher.countHave(recipe, pantryKeys).toDouble() / total
     }
 }

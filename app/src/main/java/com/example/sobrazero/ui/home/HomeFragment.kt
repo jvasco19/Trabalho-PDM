@@ -10,6 +10,7 @@ import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
 import com.example.sobrazero.data.repository.AuthRepository
 import com.example.sobrazero.databinding.FragmentHomeBinding
+import com.example.sobrazero.ui.recipes.RecipeMatcher
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -44,6 +45,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 binding.recyclerExpiring.isVisible = true
                 binding.tvExpiringEmpty.isVisible = false
             }
+
+            showRecipes(binding)
+        }
+
+        viewModel.recipes.observe(viewLifecycleOwner) {
+            showRecipes(binding)
         }
 
         binding.tvAvatar.setOnClickListener {
@@ -57,6 +64,57 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.tvSeePantry.setOnClickListener {
             (requireActivity() as MainActivity).openTab(R.id.pantryFragment)
         }
+    }
+
+    private fun showRecipes(binding: FragmentHomeBinding) {
+        val recipes = viewModel.recipes.value ?: emptyList()
+        val items = viewModel.items.value ?: emptyList()
+
+        var withExpiring = 0
+        for (recipe in recipes) {
+            if (RecipeMatcher.countExpiring(recipe, items) > 0) {
+                withExpiring++
+            }
+        }
+        if (withExpiring == 1) {
+            binding.btnSeeRecipes.text = getString(R.string.home_see_recipes_one)
+        } else if (withExpiring > 1) {
+            binding.btnSeeRecipes.text = getString(R.string.home_see_recipes_many, withExpiring)
+        } else {
+            binding.btnSeeRecipes.text = getString(R.string.home_see_recipes)
+        }
+
+        val suggestions = RecipeMatcher.suggestions(recipes, items)
+        if (suggestions.isEmpty()) {
+            binding.tvTodayTitle.isVisible = false
+            binding.todayCard.isVisible = false
+            return
+        }
+
+        val recipe = suggestions[0]
+        val pantryKeys = RecipeMatcher.pantryKeys(items)
+        val have = RecipeMatcher.countHave(recipe, pantryKeys)
+        val total = RecipeMatcher.countKnown(recipe)
+        val saves = RecipeMatcher.countExpiring(recipe, items)
+
+        binding.tvTodayTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
+        binding.tvTodayName.text = recipe.title
+        if (saves > 0) {
+            binding.tvTodayInfo.text = getString(R.string.home_today_expiring, saves, have, total)
+            binding.todayDot.isVisible = true
+        } else {
+            binding.tvTodayInfo.text = getString(R.string.home_today_have, have, total)
+            binding.todayDot.isVisible = false
+        }
+
+        binding.todayCard.setOnClickListener {
+            val args = Bundle()
+            args.putString("recipeId", recipe.id)
+            findNavController().navigate(R.id.recipeDetailFragment, args)
+        }
+
+        binding.tvTodayTitle.isVisible = true
+        binding.todayCard.isVisible = true
     }
 
     private fun showHeader(binding: FragmentHomeBinding) {

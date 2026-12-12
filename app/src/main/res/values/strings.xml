@@ -207,6 +207,11 @@
     <string name="home_section_expiring">A expirar</string>
     <string name="home_see_pantry">Ver despensa</string>
     <string name="home_nothing_expiring">Nada a expirar nos próximos 7 dias.</string>
+    <string name="home_see_recipes_one">Ver 1 receita com eles</string>
+    <string name="home_see_recipes_many">Ver %1$d receitas com eles</string>
+    <string name="home_section_today">Cozinha hoje</string>
+    <string name="home_today_expiring">Usa %1$d a expirar · tens %2$d de %3$d</string>
+    <string name="home_today_have">Tens %1$d de %2$d ingredientes</string>
     <string name="expiring_today">Hoje</string>
     <string name="expiring_tomorrow">Amanhã</string>
     <string name="expiring_in_days">Em %1$d dias</string>

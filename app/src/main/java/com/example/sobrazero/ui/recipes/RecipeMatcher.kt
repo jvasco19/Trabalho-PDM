@@ -3,6 +3,8 @@ package com.example.sobrazero.ui.recipes
 import com.example.sobrazero.data.local.PantryItem
 import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.data.model.Recipe
+import java.time.LocalDate
+import kotlin.random.Random
 
 object RecipeMatcher {
     // Dias que contam como produtos cujo prazo está quase a expirar
@@ -61,5 +63,37 @@ object RecipeMatcher {
                 return true
         }
         return false
+    }
+
+    fun suggestions(recipes: List<Recipe>, items: List<PantryItem>): List<Recipe> {
+        val pantryKeys = pantryKeys(items)
+
+        val withPantry = mutableListOf<Recipe>()
+        val others = mutableListOf<Recipe>()
+        for (recipe in recipes) {
+            if (countHave(recipe, pantryKeys) > 0) {
+                withPantry.add(recipe)
+            } else {
+                others.add(recipe)
+            }
+        }
+
+        val sorted = withPantry.sortedWith(
+            compareByDescending<Recipe> { countExpiring(it, items) }
+                .thenByDescending { haveShare(it, pantryKeys) }
+                .thenBy { it.timeMinutes }
+        )
+
+        val shuffled = others.shuffled(Random(LocalDate.now().toEpochDay()))
+
+        return sorted + shuffled
+    }
+
+    private fun haveShare(recipe: Recipe, pantryKeys: Set<String>): Double {
+        val total = countKnown(recipe)
+        if (total == 0) {
+            return 0.0
+        }
+        return countHave(recipe, pantryKeys).toDouble() / total
     }
 }

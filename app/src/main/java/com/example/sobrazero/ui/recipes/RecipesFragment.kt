@@ -106,7 +106,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         var emptyMessage = R.string.recipes_empty
 
         if (binding.filterSuggestions.isSelected) {
-            shown = viewModel.suggestions(recipes, items)
+            shown = RecipeMatcher.suggestions(recipes, items)
             if (shown.isNotEmpty()) {
                 showBestRecipe(binding, shown[0], items, pantryKeys)
             }
