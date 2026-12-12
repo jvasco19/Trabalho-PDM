@@ -133,6 +133,9 @@
     <string name="recipe_saves_expiring">Salva %1$d a expirar</string>
     <string name="recipes_also">Também podes fazer</string>
     <string name="recipes_empty">Ainda não há receitas.</string>
+    <string name="recipes_empty_official">Ainda não há receitas oficiais.</string>
+    <string name="recipes_empty_community">Ainda não há receitas da comunidade.</string>
+    <string name="recipes_empty_mine">Ainda não partilhaste receitas.</string>
     <string name="msg_recipes_error">Não foi possível carregar as receitas.</string>
     <string name="msg_recipe_not_found">Receita não encontrada.</string>
     <string name="action_share_recipe">Partilhar receita</string>

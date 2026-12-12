@@ -17,6 +17,7 @@ import com.example.sobrazero.databinding.DialogChangeNameBinding
 import com.example.sobrazero.databinding.DialogChangePasswordBinding
 import com.example.sobrazero.databinding.FragmentProfileBinding
 import com.example.sobrazero.ui.auth.authErrorMessage
+import com.example.sobrazero.ui.initials
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /** Conta do utilizador */
@@ -253,20 +254,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
         binding.optionSystem.isSelected = isSystem
         binding.radioSystem.isChecked = isSystem
-    }
-
-    private fun initials(name: String): String {
-        val words = name.trim().split(" ")
-        val firstName = words[0]
-
-        var initials = ""
-        if (firstName.isNotEmpty()) {
-            initials += firstName[0]
-        }
-        if (words.size > 1) {
-            initials += words[words.size - 1][0]
-        }
-        return initials.uppercase()
     }
 
     private fun restartApp() {

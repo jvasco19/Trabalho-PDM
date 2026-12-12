@@ -11,6 +11,7 @@ import com.example.sobrazero.data.local.PantryItem
 import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.databinding.FragmentRecipesBinding
 import com.example.sobrazero.databinding.ItemRecipeBinding
+import com.example.sobrazero.ui.initials
 
 /** Lista de receitas partilhadas */
 class RecipesFragment : Fragment(R.layout.fragment_recipes) {
@@ -85,30 +86,45 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         binding.bestCard.root.isVisible = false
         binding.tvAlsoTitle.isVisible = false
 
+        var shown = recipes
+        var emptyMessage = R.string.recipes_empty
+
         if (binding.filterSuggestions.isSelected) {
-            val suggestions = viewModel.suggestions(recipes, items)
-            if (suggestions.isNotEmpty()) {
-                showBestRecipe(binding, suggestions[0], items, pantryKeys)
+            shown = viewModel.suggestions(recipes, items)
+            if (shown.isNotEmpty()) {
+                showBestRecipe(binding, shown[0], items, pantryKeys)
             }
-            if (suggestions.size > 1) {
+            if (shown.size > 1) {
                 binding.tvAlsoTitle.isVisible = true
             }
-            for (recipe in suggestions.drop(1)) {
-                addRecipeRow(binding, recipe, items, pantryKeys)
+            for (recipe in shown.drop(1)) {
+                addRecipeRow(binding, recipe, items, pantryKeys, false)
             }
         } else {
-            for (recipe in recipes) {
-                addRecipeRow(binding, recipe, items, pantryKeys)
+            var showAuthor = false
+            if (binding.filterOfficial.isSelected) {
+                shown = viewModel.official(recipes)
+                emptyMessage = R.string.recipes_empty_official
+            } else if (binding.filterCommunity.isSelected) {
+                shown = viewModel.community(recipes)
+                emptyMessage = R.string.recipes_empty_community
+                showAuthor = true
+            } else {
+                shown = viewModel.mine(recipes)
+                emptyMessage = R.string.recipes_empty_mine
+            }
+            for (recipe in shown) {
+                addRecipeRow(binding, recipe, items, pantryKeys, showAuthor)
             }
         }
 
         binding.progress.isVisible = loading && recipes.isEmpty()
 
-        if (recipes.isEmpty() && !loading) {
+        if (shown.isEmpty() && !loading) {
             if (viewModel.hasError.value == true) {
                 binding.tvEmpty.text = getString(R.string.msg_recipes_error)
             } else {
-                binding.tvEmpty.text = getString(R.string.recipes_empty)
+                binding.tvEmpty.text = getString(emptyMessage)
             }
             binding.tvEmpty.isVisible = true
         } else {
@@ -142,7 +158,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         card.root.isVisible = true
     }
 
-    private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>) {
+    private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>, showAuthor: Boolean) {
         val row = ItemRecipeBinding.inflate(layoutInflater, binding.recipeList, false)
 
         row.tvRecipeName.text = recipe.title
@@ -153,6 +169,12 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         val saves = RecipeMatcher.countExpiring(recipe, items)
         row.tvRecipeSaves.text = getString(R.string.recipe_saves_expiring, saves)
         row.tvRecipeSaves.isVisible = saves > 0
+
+        if (showAuthor) {
+            row.tvAuthorInitials.text = initials(recipe.authorName)
+            row.tvAuthorName.text = recipe.authorName
+            row.authorRow.isVisible = true
+        }
 
         row.root.setOnClickListener {
             openRecipe(recipe)

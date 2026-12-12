@@ -37,4 +37,36 @@
         android:textSize="12sp"
         android:textStyle="bold"
         android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/authorRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvAuthorInitials"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/sz_green_light"
+            android:gravity="center"
+            android:textColor="@color/sz_green_text"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAuthorName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/sz_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 </LinearLayout>
