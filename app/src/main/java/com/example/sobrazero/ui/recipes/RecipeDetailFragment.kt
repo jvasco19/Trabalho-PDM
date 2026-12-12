@@ -61,6 +61,13 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
         binding.tvDetailTitle.text = recipe.title
+
+        if (recipe.description.isBlank()) {
+            binding.tvDescription.visibility = View.GONE
+        } else {
+            binding.tvDescription.visibility = View.VISIBLE
+            binding.tvDescription.text = recipe.description
+        }
         binding.tvTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
         binding.tvServings.text = recipe.servings.toString()
 
