@@ -3,6 +3,7 @@ package com.example.sobrazero.ui.recipes
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
+import android.view.animation.PathInterpolator
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -36,8 +37,13 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
             findNavController().popBackStack()
         }
 
-        viewModel.recipe.observe(viewLifecycleOwner) {
+        binding.content.alpha = 0f
+
+        viewModel.recipe.observe(viewLifecycleOwner) { recipe ->
             updateScreen(binding)
+            if (recipe != null) {
+                slideUp(binding.content)
+            }
         }
 
         viewModel.pantryItems.observe(viewLifecycleOwner) {
@@ -124,5 +130,15 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         row.tvTag.setTextColor(context.getColor(tagTextColor))
         row.tvTag.backgroundTintList = ColorStateList.valueOf(context.getColor(tagColor))
         row.dot.backgroundTintList = ColorStateList.valueOf(context.getColor(dotColor))
+    }
+
+    private fun slideUp(view: View) {
+        view.alpha = 0f
+        view.translationY = 16 * resources.displayMetrics.density
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(550)
+            .setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f))
     }
 }
