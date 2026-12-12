@@ -105,6 +105,20 @@
 
     <!-- Perfil -->
     <string name="action_logout">Terminar sessão</string>
+    <string name="section_account">Conta</string>
+    <string name="settings_change_name">Alterar nome</string>
+    <string name="hint_new_name">Novo nome</string>
+    <string name="msg_name_changed">Nome alterado</string>
+    <string name="msg_name_empty">O nome não pode ficar vazio.</string>
+    <string name="settings_change_password">Alterar palavra-passe</string>
+    <string name="hint_current_password">Palavra-passe atual</string>
+    <string name="hint_new_password">Nova palavra-passe</string>
+    <string name="msg_password_changed">Palavra-passe alterada</string>
+    <string name="msg_current_password_empty">Escreve a palavra-passe atual.</string>
+    <string name="msg_password_short">Tem de ter pelo menos 8 caracteres.</string>
+    <string name="msg_password_mismatch">As palavras-passe não coincidem.</string>
+    <string name="msg_wrong_current_password">A palavra-passe atual está errada.</string>
+
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
