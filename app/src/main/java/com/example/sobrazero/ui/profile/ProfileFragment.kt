@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -18,7 +17,7 @@ import com.example.sobrazero.databinding.DialogChangeNameBinding
 import com.example.sobrazero.databinding.DialogChangePasswordBinding
 import com.example.sobrazero.databinding.FragmentProfileBinding
 import com.example.sobrazero.ui.auth.authErrorMessage
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /** Conta do utilizador */
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -26,9 +25,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private val viewModel: ProfileViewModel by viewModels()
 
     // Dialogos abertos para mostrar erros e fechar no fim
-    private var nameDialog: AlertDialog? = null
+    private var nameDialog: BottomSheetDialog? = null
     private var nameBinding: DialogChangeNameBinding? = null
-    private var passwordDialog: AlertDialog? = null
+    private var passwordDialog: BottomSheetDialog? = null
     private var passwordBinding: DialogChangePasswordBinding? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -118,13 +117,13 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            val dialog1 = nameDialog
-            if (dialog1 != null) {
-                dialog1.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = !loading
+            val binding1 = nameBinding
+            if (binding1 != null) {
+                binding1.btnSave.isEnabled = !loading
             }
-            val dialog2 = passwordDialog
-            if (dialog2 != null) {
-                dialog2.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = !loading
+            val binding2 = passwordBinding
+            if (binding2 != null) {
+                binding2.btnSave.isEnabled = !loading
             }
         }
     }
@@ -152,14 +151,14 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             dialogBinding.layoutNewName.error = null
         }
 
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.action_change_name)
-            .setView(dialogBinding.root)
-            .setNegativeButton(R.string.action_cancel, null)
-            .setPositiveButton(R.string.action_save, null)
-            .show()
+        val dialog = BottomSheetDialog(requireContext(), R.style.ThemeOverlay_SobraZero_Sheet)
+        dialog.setContentView(dialogBinding.root)
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        dialogBinding.btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialogBinding.btnSave.setOnClickListener {
             val name = dialogBinding.etNewName.text.toString()
             if (viewModel.isValidName(name)) {
                 viewModel.changeName(name)
@@ -174,6 +173,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             nameBinding = null
         }
 
+        dialog.show()
         nameDialog = dialog
         nameBinding = dialogBinding
     }
@@ -192,14 +192,14 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             dialogBinding.layoutConfirmPassword.error = null
         }
 
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.action_change_password)
-            .setView(dialogBinding.root)
-            .setNegativeButton(R.string.action_cancel, null)
-            .setPositiveButton(R.string.action_save, null)
-            .show()
+        val dialog = BottomSheetDialog(requireContext(), R.style.ThemeOverlay_SobraZero_Sheet)
+        dialog.setContentView(dialogBinding.root)
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        dialogBinding.btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialogBinding.btnSave.setOnClickListener {
             val current = dialogBinding.etCurrentPassword.text.toString()
             val newPassword = dialogBinding.etNewPassword.text.toString()
             val confirm = dialogBinding.etConfirmPassword.text.toString()
@@ -229,6 +229,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             passwordBinding = null
         }
 
+        dialog.show()
         passwordDialog = dialog
         passwordBinding = dialogBinding
     }

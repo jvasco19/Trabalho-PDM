@@ -133,8 +133,6 @@
     <string name="label_time">Tempo</string>
     <string name="label_servings">Doses</string>
     <string name="recipe_time_value">%1$d min</string>
-    <string name="symbol_minus">−</string>
-    <string name="symbol_plus">+</string>
     <string name="action_less_time">Menos 5 minutos</string>
     <string name="action_more_time">Mais 5 minutos</string>
     <string name="action_less_servings">Menos doses</string>

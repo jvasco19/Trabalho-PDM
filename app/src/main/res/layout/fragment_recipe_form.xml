@@ -118,7 +118,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/symbol_minus"
+                            android:text="@string/stepper_minus"
                             android:textColor="@color/sz_text"
                             android:textSize="18sp" />
 
@@ -142,7 +142,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/symbol_plus"
+                            android:text="@string/stepper_plus"
                             android:textColor="@color/sz_text"
                             android:textSize="18sp" />
                     </LinearLayout>
@@ -189,7 +189,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/symbol_minus"
+                            android:text="@string/stepper_minus"
                             android:textColor="@color/sz_text"
                             android:textSize="18sp" />
 
@@ -213,7 +213,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:stateListAnimator="@animator/press_scale"
-                            android:text="@string/symbol_plus"
+                            android:text="@string/stepper_plus"
                             android:textColor="@color/sz_text"
                             android:textSize="18sp" />
                     </LinearLayout>
@@ -261,6 +261,7 @@
                         android:importantForAutofill="no"
                         android:inputType="textCapSentences"
                         android:padding="0dp"
+                        android:popupBackground="@drawable/bg_form"
                         android:textColor="@color/sz_text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
