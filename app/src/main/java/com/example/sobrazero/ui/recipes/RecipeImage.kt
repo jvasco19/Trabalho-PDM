@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
+import android.view.View
+import android.widget.ImageView
 import java.io.ByteArrayOutputStream
 
 /** Converte a foto de uma receita em texto (para guardar no Firestore) e de volta em imagem */
@@ -57,6 +59,18 @@ object RecipeImage {
             return BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
         } catch (e: Exception) {
             return null
+        }
+    }
+
+    fun show(text: String, image: ImageView, icon: View) {
+        val bitmap = toBitmap(text)
+        if (bitmap == null) {
+            image.visibility = View.GONE
+            icon.visibility = View.VISIBLE
+        } else {
+            image.setImageBitmap(bitmap)
+            image.visibility = View.VISIBLE
+            icon.visibility = View.GONE
         }
     }
 }

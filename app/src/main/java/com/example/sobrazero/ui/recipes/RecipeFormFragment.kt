@@ -29,6 +29,8 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
     private var servings = 4
     private var editing = false
 
+    private var publishedSheet: BottomSheetDialog? = null
+
     private val pickImage =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) {
@@ -63,6 +65,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
             editing = true
             binding.tvTitle.text = getString(R.string.screen_edit_recipe)
             binding.btnSave.text = getString(R.string.action_save_changes)
+            binding.btnSave.setIconResource(R.drawable.ic_check)
             viewModel.load(recipeId)
         }
 
@@ -82,31 +85,19 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
 
         binding.btnTimeMinus.setOnClickListener {
-            if (time > 5) {
-                time -= 5
-                showTime(binding)
-            }
+            viewModel.changeTime(-5)
         }
 
         binding.btnTimePlus.setOnClickListener {
-            if (time < 240) {
-                time += 5
-                showTime(binding)
-            }
+            viewModel.changeTime(5)
         }
 
         binding.btnServingsMinus.setOnClickListener {
-            if (servings > 1) {
-                servings--
-                showServings(binding)
-            }
+            viewModel.changeServings(-1)
         }
 
         binding.btnServingsPlus.setOnClickListener {
-            if (servings < 20) {
-                servings++
-                showServings(binding)
-            }
+            viewModel.changeServings(1)
         }
 
         binding.btnAddIngredient.setOnClickListener {
@@ -127,9 +118,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         binding.btnSave.setOnClickListener {
             viewModel.save(
                 binding.etTitle.text.toString(),
-                binding.etDescription.text.toString(),
-                time.toString(),
-                servings.toString()
+                binding.etDescription.text.toString()
             )
         }
 
@@ -145,6 +134,14 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
 
         viewModel.image.observe(viewLifecycleOwner) { image ->
             showImage(binding, image)
+        }
+
+        viewModel.time.observe(viewLifecycleOwner) { minutes ->
+            binding.tvTime.text = getString(R.string.recipe_time_value, minutes)
+        }
+
+        viewModel.servings.observe(viewLifecycleOwner) { number ->
+            binding.tvServings.text = number.toString()
         }
 
         viewModel.recipeToFill.observe(viewLifecycleOwner) { recipe ->
@@ -269,7 +266,19 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
 
         sheet.show()
+        publishedSheet = sheet
         pop(sheetBinding.ivCheck)
+    }
+
+    // se o ecrã rodar com o aviso aberto, fecha-o sem voltar atrás
+    override fun onDestroyView() {
+        super.onDestroyView()
+        val sheet = publishedSheet
+        if (sheet != null) {
+            sheet.setOnDismissListener(null)
+            sheet.dismiss()
+            publishedSheet = null
+        }
     }
 
     private fun slideUp(view: View) {

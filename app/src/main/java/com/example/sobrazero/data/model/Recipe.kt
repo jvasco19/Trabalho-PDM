@@ -21,5 +21,6 @@ data class Recipe(
     val authorName: String = "",
     val createdAt: Date? = null,
     val shared: Boolean = true,
-    val image: String = ""
+    val image: String = "",
+    val likedBy: List<String> = emptyList()
 )

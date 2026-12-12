@@ -17,10 +17,12 @@ import com.example.sobrazero.databinding.ItemRecipeFormStepBinding
 class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
 
     private val viewModel: RecipeDetailViewModel by viewModels()
+    private var hasAnimated = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentRecipeDetailBinding.bind(view)
+        hasAnimated = false
 
         var recipeId = ""
         val args = arguments
@@ -37,11 +39,16 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
             findNavController().popBackStack()
         }
 
+        binding.btnLike.setOnClickListener {
+            viewModel.toggleLike()
+        }
+
         binding.content.alpha = 0f
 
         viewModel.recipe.observe(viewLifecycleOwner) { recipe ->
             updateScreen(binding)
-            if (recipe != null) {
+            if (recipe != null && !hasAnimated) {
+                hasAnimated = true // NOVO
                 slideUp(binding.content)
             }
         }
@@ -66,16 +73,16 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         val items = viewModel.pantryItems.value ?: emptyList()
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
-        // foto da receita só aparece se a receita tiver uma
-        val bitmap = RecipeImage.toBitmap(recipe.image)
-        if (bitmap == null) {
-            binding.ivRecipeImage.visibility = View.GONE
-        } else {
-            binding.ivRecipeImage.setImageBitmap(bitmap)
-            binding.ivRecipeImage.visibility = View.VISIBLE
-        }
+        RecipeImage.show(recipe.image, binding.ivRecipeImage, binding.ivRecipeIcon)
 
         binding.tvDetailTitle.text = recipe.title
+
+        if (viewModel.isLiked(recipe)) {
+            binding.ivLike.setImageResource(R.drawable.ic_heart_filled)
+        } else {
+            binding.ivLike.setImageResource(R.drawable.ic_heart_outline)
+        }
+        binding.tvLikes.text = recipe.likedBy.size.toString()
 
         if (recipe.description.isBlank()) {
             binding.tvDescription.visibility = View.GONE

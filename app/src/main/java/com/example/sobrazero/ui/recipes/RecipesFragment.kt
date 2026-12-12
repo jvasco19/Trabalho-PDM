@@ -153,6 +153,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun showBestRecipe(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>) {
         val card = binding.bestCard
 
+        RecipeImage.show(recipe.image, card.ivBestImage, card.ivBestIcon)
         card.tvBestName.text = recipe.title
         card.tvBestTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
 
@@ -179,6 +180,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>, showAuthor: Boolean, showMenu: Boolean) {
         val row = ItemRecipeBinding.inflate(layoutInflater, binding.recipeList, false)
 
+        RecipeImage.show(recipe.image, row.ivRecipeImage, row.ivRecipeIcon)
         row.tvRecipeName.text = recipe.title
         val have = RecipeMatcher.countHave(recipe, pantryKeys)
         val total = RecipeMatcher.countKnown(recipe)
