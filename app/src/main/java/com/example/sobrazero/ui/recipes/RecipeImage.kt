@@ -3,6 +3,7 @@ package com.example.sobrazero.ui.recipes
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.net.Uri
 import android.util.Base64
 import android.view.View
@@ -18,27 +19,22 @@ object RecipeImage {
     fun toText(context: Context, uri: Uri): String? {
         try {
             // 1. ler a foto
-            val input = context.contentResolver.openInputStream(uri)
-            if (input == null)
-                return null
-            val original = BitmapFactory.decodeStream(input)
-            input.close()
-            if (original == null)
-                return null
+            val source = ImageDecoder.createSource(context.contentResolver, uri)
+            val small = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                // 2. calcular o tamanho novo
+                var width = info.size.width
+                var height = info.size.height
+                if (width > height && width > MAX_SIZE) {
+                    height = height * MAX_SIZE / width
+                    width = MAX_SIZE
+                } else if (height >= width && height > MAX_SIZE) {
+                    width = width * MAX_SIZE / height
+                    height = MAX_SIZE
+                }
 
-            // 2. calcular o tamanho novo
-            var width = original.width
-            var height = original.height
-            if (width > height && width > MAX_SIZE) {
-                height = height * MAX_SIZE / width
-                width = MAX_SIZE
-            } else if (height >= width && height > MAX_SIZE) {
-                width = width * MAX_SIZE / height
-                height = MAX_SIZE
+                // 3. reduzir
+                decoder.setTargetSize(width, height)
             }
-
-            // 3. reduzir
-            val small = Bitmap.createScaledBitmap(original, width, height, true)
 
             // 4. imagem -> JPEG -> texto
             val bytes = ByteArrayOutputStream()
