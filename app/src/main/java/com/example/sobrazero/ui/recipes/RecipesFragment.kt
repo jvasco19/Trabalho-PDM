@@ -2,6 +2,7 @@ package com.example.sobrazero.ui.recipes
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.PathInterpolator
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -21,9 +22,17 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
 
     private val viewModel: RecipesViewModel by viewModels()
 
+    private var contentShown = false
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentRecipesBinding.bind(view)
+
+        slideUp(binding.header, 0)
+        slideUp(binding.filters, 40)
+
+        contentShown = false
+        binding.content.alpha = 0f
 
         binding.btnShareRecipe.setOnClickListener {
             findNavController().navigate(R.id.action_recipes_to_form)
@@ -47,8 +56,12 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             selectFilter(binding, binding.filterMine)
         }
 
-        viewModel.recipes.observe(viewLifecycleOwner) {
+        viewModel.recipes.observe(viewLifecycleOwner) { recipes ->
             updateScreen(binding)
+            if (recipes.isNotEmpty() && !contentShown) {
+                contentShown = true
+                slideUp(binding.content, 80)
+            }
         }
 
         viewModel.pantryItems.observe(viewLifecycleOwner) {
@@ -155,7 +168,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         if (total > 0) {
             percent = have * 100 / total
         }
-        card.progressBestHave.progress = percent
+        card.progressBestHave.setProgressCompat(percent, true)
 
         card.root.setOnClickListener {
             openRecipe(recipe)
@@ -236,5 +249,16 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         val args = Bundle()
         args.putString("recipeId", recipe.id)
         findNavController().navigate(R.id.action_recipes_to_detail, args)
+    }
+
+    private fun slideUp(view: View, delay: Long) {
+        view.alpha = 0f
+        view.translationY = 16 * resources.displayMetrics.density
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setStartDelay(delay)
+            .setDuration(550)
+            .setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f))
     }
 }
