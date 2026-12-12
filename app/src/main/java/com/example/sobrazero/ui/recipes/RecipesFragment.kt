@@ -6,9 +6,10 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.sobrazero.R
+import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.databinding.FragmentRecipesBinding
+import com.example.sobrazero.databinding.ItemRecipeBinding
 
 /** Lista de receitas partilhadas */
 class RecipesFragment : Fragment(R.layout.fragment_recipes) {
@@ -18,14 +19,6 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentRecipesBinding.bind(view)
-
-        val adapter = RecipeAdapter(
-            onRecipeClick = { recipe ->
-                val args = Bundle()
-                args.putString("recipeId", recipe.id)
-                findNavController().navigate(R.id.action_recipes_to_detail, args)
-            }
-        )
 
         binding.btnShareRecipe.setOnClickListener {
             findNavController().navigate(R.id.action_recipes_to_form)
@@ -49,23 +42,20 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             selectFilter(binding, binding.filterMine)
         }
 
-        binding.recipeList.layoutManager = LinearLayoutManager(requireContext())
-        binding.recipeList.adapter = adapter
-
         viewModel.recipes.observe(viewLifecycleOwner) {
-            updateScreen(binding, adapter)
+            updateScreen(binding)
         }
 
         viewModel.pantryItems.observe(viewLifecycleOwner) {
-            updateScreen(binding, adapter)
+            updateScreen(binding)
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) {
-            updateScreen(binding, adapter)
+            updateScreen(binding)
         }
 
         viewModel.hasError.observe(viewLifecycleOwner) {
-            updateScreen(binding, adapter)
+            updateScreen(binding)
         }
     }
 
@@ -82,12 +72,17 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         binding.filterMine.isSelected = filter == binding.filterMine
     }
 
-    private fun updateScreen(binding: FragmentRecipesBinding, adapter: RecipeAdapter) {
+    private fun updateScreen(binding: FragmentRecipesBinding) {
         val recipes = viewModel.recipes.value ?: emptyList()
         val items = viewModel.pantryItems.value ?: emptyList()
         val loading = viewModel.isLoading.value == true
 
-        adapter.submit(recipes, RecipeMatcher.pantryKeys(items))
+        val pantryKeys = RecipeMatcher.pantryKeys(items)
+
+        binding.recipeList.removeAllViews()
+        for (recipe in recipes) {
+            addRecipeRow(binding, recipe, pantryKeys)
+        }
 
         binding.progress.isVisible = loading && recipes.isEmpty()
 
@@ -101,5 +96,22 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         } else {
             binding.tvEmpty.isVisible = false
         }
+    }
+
+    private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, pantryKeys: Set<String>) {
+        val row = ItemRecipeBinding.inflate(layoutInflater, binding.recipeList, false)
+
+        row.tvRecipeName.text = recipe.title
+        val have = RecipeMatcher.countHave(recipe, pantryKeys)
+        val total = RecipeMatcher.countKnown(recipe)
+        row.tvRecipeDetails.text = getString(R.string.recipe_list_details, recipe.timeMinutes, have, total)
+
+        row.root.setOnClickListener {
+            val args = Bundle()
+            args.putString("recipeId", recipe.id)
+            findNavController().navigate(R.id.action_recipes_to_detail, args)
+        }
+
+        binding.recipeList.addView(row.root)
     }
 }
