@@ -25,6 +25,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
 
     private var time = 30
     private var servings = 4
+    private var editing = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -38,6 +39,18 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         binding.dropdownIngredient.setAdapter(adapter)
 
         slideUp(binding.content)
+
+        var recipeId = ""
+        val args = arguments
+        if (args != null) {
+            recipeId = args.getString("recipeId", "")
+        }
+        if (recipeId.isNotEmpty()) {
+            editing = true
+            binding.tvTitle.text = getString(R.string.screen_edit_recipe)
+            binding.btnSave.text = getString(R.string.action_save_changes)
+            viewModel.load(recipeId)
+        }
 
         showTime(binding)
         showServings(binding)
@@ -106,6 +119,18 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         viewModel.steps.observe(viewLifecycleOwner) { steps ->
             showSteps(binding, steps)
             updateSaveButton(binding)
+        }
+
+        viewModel.recipeToFill.observe(viewLifecycleOwner) { recipe ->
+            if (recipe != null) {
+                binding.etTitle.setText(recipe.title)
+                binding.etDescription.setText(recipe.description)
+                time = recipe.timeMinutes
+                servings = recipe.servings
+                showTime(binding)
+                showServings(binding)
+                viewModel.clearRecipeToFill()
+            }
         }
 
         viewModel.saved.observe(viewLifecycleOwner) { saved ->
@@ -185,6 +210,11 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         val sheet = BottomSheetDialog(requireContext())
         val sheetBinding = SheetRecipePublishedBinding.inflate(layoutInflater)
         sheet.setContentView(sheetBinding.root)
+
+        if (editing) {
+            sheetBinding.tvTitle.text = getString(R.string.edited_title)
+            sheetBinding.tvMessage.text = getString(R.string.edited_message)
+        }
 
         sheetBinding.btnBack.setOnClickListener {
             sheet.dismiss()

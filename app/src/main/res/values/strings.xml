@@ -162,6 +162,10 @@
     <string name="published_title">Receita publicada</string>
     <string name="published_message">A receita foi publicada e já se encontra disponível na lista de receitas.</string>
     <string name="action_back_to_recipes">Voltar às receitas</string>
+    <string name="screen_edit_recipe">Editar receita</string>
+    <string name="action_save_changes">Guardar alterações</string>
+    <string name="edited_title">Alterações guardadas</string>
+    <string name="edited_message">As alterações foram guardadas.</string>
     <string name="label_saves">Salva</string>
     <string name="recipe_saves_one">1 alimento</string>
     <string name="recipe_saves_many">%1$d alimentos</string>
