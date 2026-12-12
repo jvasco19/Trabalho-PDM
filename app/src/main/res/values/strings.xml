@@ -193,6 +193,7 @@
     <string name="action_remove_photo">Remover foto</string>
     <string name="recipe_image">Foto da receita</string>
     <string name="msg_image_error">Não foi possível usar esta imagem.</string>
+    <string name="action_like">Gostar desta receita</string>
 
 
     <!-- Início -->

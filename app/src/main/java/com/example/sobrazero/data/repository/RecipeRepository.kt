@@ -87,6 +87,10 @@ class RecipeRepository {
         recipes.document(id).delete()
     }
 
+    fun setLikes(recipeId: String, likedBy: List<String>) {
+        recipes.document(recipeId).update("likedBy", likedBy)
+    }
+
     suspend fun setMyRecipesShared(shared: Boolean) {
         try {
             val mine = recipes.whereEqualTo("authorId", currentUserId()).get().await()
