@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.sobrazero.data.local.PantryItem
+import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.data.repository.PantryRepository
 import com.example.sobrazero.data.repository.ProductRepository
 import com.example.sobrazero.data.repository.ProductResult
@@ -136,6 +137,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
             return
 
         val editing = editingItem
+        val ingredientKey = ingredientKeyFor(name)
         _isLoading.value = true
         viewModelScope.launch {
             if (editing == null) {
@@ -147,7 +149,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
                     quantity = textOrNull(quantity),
                     category = textOrNull(category),
                     barcode = textOrNull(barcode),
-                    ingredientKey = foundIngredientKey,
+                    ingredientKey = ingredientKey,
                     expiryDate = expiry
                 )
                 pantryRepository.add(item)
@@ -158,7 +160,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
                     quantity = textOrNull(quantity),
                     category = textOrNull(category),
                     barcode = textOrNull(barcode),
-                    ingredientKey = foundIngredientKey,
+                    ingredientKey = ingredientKey,
                     expiryDate = expiry
                 )
                 pantryRepository.update(changed)
@@ -166,6 +168,14 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
             _isLoading.value = false
             _saved.value = true
         }
+    }
+
+    private fun ingredientKeyFor(name: String): String? {
+        val key = foundIngredientKey
+        if (key != null)
+            return key
+
+        return IngredientList.suggestKey(emptyList(), name)
     }
 
     // eliminar

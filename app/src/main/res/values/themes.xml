@@ -9,11 +9,34 @@
         <item name="android:colorBackground">@color/sz_background</item>
         <item name="android:windowBackground">@color/sz_background</item>
         <item name="colorSurface">@color/sz_surface</item>
+        <item name="colorSurfaceContainerLow">@color/sz_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/sz_surface</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="colorOnSurface">@color/sz_text</item>
         <item name="colorOnSurfaceVariant">@color/sz_text_secondary</item>
         <item name="android:textColorHint">@color/sz_hint</item>
         <item name="colorError">@color/sz_red</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SobraZero.AlertDialog</item>
     </style>
 
     <style name="Theme.SobraZero" parent="Base.Theme.SobraZero" />
+
+    <style name="ThemeOverlay.SobraZero.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/SzDialogTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/SzDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/SzDialogButton</item>
+    </style>
+
+    <style name="SzDialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">@color/sz_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SzDialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ThemeOverlay.SobraZero.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="colorSurfaceContainerLow">@color/sz_background</item>
+    </style>
 </resources>

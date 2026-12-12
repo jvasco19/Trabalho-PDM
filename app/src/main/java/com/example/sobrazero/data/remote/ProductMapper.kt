@@ -1,18 +1,28 @@
 package com.example.sobrazero.data.remote
 
+import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.data.model.Product
 
 /** Converte o produto da Open Food Facts no Product da app */
 object ProductMapper {
 
     fun toProduct(code: String, dto: ProductDto): Product {
+        val name = pickName(dto)
         return Product(
             code = code,
-            name = pickName(dto),
+            name = name,
             brand = pickFirstBrand(dto.brands),
             quantity = cleanQuantity(dto.quantity),
-            ingredientKey = null // TODO: preencher depois
+            ingredientKey = pickIngredientKey(dto, name)
         )
+    }
+
+    private fun pickIngredientKey(dto: ProductDto, name: String): String? {
+        var tags = dto.categoriesTags
+        if (tags == null)
+            tags = emptyList()
+
+        return IngredientList.suggestKey(tags, name)
     }
 
     // devolve o primeiro nome que existir por ordem de preferencia

@@ -1,11 +1,9 @@
 package com.example.sobrazero
 
-import android.graphics.Color
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
 import android.transition.TransitionSet
-import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,6 +19,10 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AppCompatDelegate
 import com.example.sobrazero.data.local.ThemeSettings
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.sobrazero.data.local.NotificationSettings
+import com.example.sobrazero.notifications.ExpiryNotifications
 
 class MainActivity : AppCompatActivity() {
 
@@ -33,6 +35,14 @@ class MainActivity : AppCompatActivity() {
         R.id.pantryFragment,
         R.id.recipesFragment
     )
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) {
+                NotificationSettings.setEnabled(this, false)
+                ExpiryNotifications.cancel(this)
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppCompatDelegate.setDefaultNightMode(ThemeSettings.load(this))
@@ -97,7 +107,23 @@ class MainActivity : AppCompatActivity() {
                 hideBar()
             }
         }
+
+        if (NotificationSettings.isEnabled(this) && AuthRepository().currentUser() != null) {
+            ExpiryNotifications.schedule(this)
+            askNotificationPermission()
+        }
     }
+
+    private fun askNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
+            return
+
+        val permission = ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+        if (permission != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
 
     // Abre um separador da barra de navegação
     fun openTab(destinationId: Int) {
