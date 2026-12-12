@@ -46,6 +46,19 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun delete(recipe: Recipe) {
+        recipeRepository.delete(recipe.id)
+
+        val current = _recipes.value ?: emptyList()
+        val newList = mutableListOf<Recipe>()
+        for (item in current) {
+            if (item.id != recipe.id) {
+                newList.add(item)
+            }
+        }
+        _recipes.value = newList
+    }
+
     fun suggestions(recipes: List<Recipe>, items: List<PantryItem>): List<Recipe> {
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 

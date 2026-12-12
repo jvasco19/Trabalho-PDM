@@ -11,7 +11,10 @@ import com.example.sobrazero.data.local.PantryItem
 import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.databinding.FragmentRecipesBinding
 import com.example.sobrazero.databinding.ItemRecipeBinding
+import com.example.sobrazero.databinding.SheetRecipeOptionsBinding
 import com.example.sobrazero.ui.initials
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** Lista de receitas partilhadas */
 class RecipesFragment : Fragment(R.layout.fragment_recipes) {
@@ -98,10 +101,11 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
                 binding.tvAlsoTitle.isVisible = true
             }
             for (recipe in shown.drop(1)) {
-                addRecipeRow(binding, recipe, items, pantryKeys, false)
+                addRecipeRow(binding, recipe, items, pantryKeys, false, false)
             }
         } else {
             var showAuthor = false
+            var showMenu = false
             if (binding.filterOfficial.isSelected) {
                 shown = viewModel.official(recipes)
                 emptyMessage = R.string.recipes_empty_official
@@ -112,9 +116,10 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             } else {
                 shown = viewModel.mine(recipes)
                 emptyMessage = R.string.recipes_empty_mine
+                showMenu = true
             }
             for (recipe in shown) {
-                addRecipeRow(binding, recipe, items, pantryKeys, showAuthor)
+                addRecipeRow(binding, recipe, items, pantryKeys, showAuthor, showMenu)
             }
         }
 
@@ -158,7 +163,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         card.root.isVisible = true
     }
 
-    private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>, showAuthor: Boolean) {
+    private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>, showAuthor: Boolean, showMenu: Boolean) {
         val row = ItemRecipeBinding.inflate(layoutInflater, binding.recipeList, false)
 
         row.tvRecipeName.text = recipe.title
@@ -176,11 +181,55 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             row.authorRow.isVisible = true
         }
 
+        if (showMenu) {
+            row.btnMore.isVisible = true
+            row.btnMore.setOnClickListener {
+                showOptions(recipe)
+            }
+        }
+
         row.root.setOnClickListener {
             openRecipe(recipe)
         }
 
         binding.recipeList.addView(row.root)
+    }
+
+    private fun showOptions(recipe: Recipe) {
+        val sheet = BottomSheetDialog(requireContext(), R.style.ThemeOverlay_SobraZero_Sheet)
+        val sheetBinding = SheetRecipeOptionsBinding.inflate(layoutInflater)
+        sheet.setContentView(sheetBinding.root)
+
+        sheetBinding.tvRecipeName.text = recipe.title
+
+        sheetBinding.btnEdit.setOnClickListener {
+            sheet.dismiss()
+            val args = Bundle()
+            args.putString("recipeId", recipe.id)
+            findNavController().navigate(R.id.action_recipes_to_form, args)
+        }
+
+        sheetBinding.btnDelete.setOnClickListener {
+            sheet.dismiss()
+            confirmDelete(recipe)
+        }
+
+        sheetBinding.btnCancel.setOnClickListener {
+            sheet.dismiss()
+        }
+
+        sheet.show()
+    }
+
+    private fun confirmDelete(recipe: Recipe) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.recipe_delete_title)
+            .setMessage(getString(R.string.recipe_delete_message, recipe.title))
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.action_erase) { _, _ ->
+                viewModel.delete(recipe)
+            }
+            .show()
     }
 
     private fun openRecipe(recipe: Recipe) {
