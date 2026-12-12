@@ -54,6 +54,10 @@
     <string name="filter_all">Todos</string>
     <string name="filter_soon">Próximos 7 dias</string>
     <string name="filter_later">Mais tarde</string>
+    <string name="filter_suggestions">Sugestões</string>
+    <string name="filter_official">Oficiais</string>
+    <string name="filter_community">Comunidade</string>
+    <string name="filter_mine">Minhas receitas</string>
     <string name="section_expired">EXPIRADOS</string>
     <string name="section_soon">PRÓXIMOS 7 DIAS</string>
     <string name="section_later">MAIS TARDE</string>
@@ -126,8 +130,16 @@
 
     <!-- Receitas -->
     <string name="recipe_ingredients">Ingredientes</string>
-    <string name="recipe_list_details">%1$d min - Tens %2$d de %3$d</string>
+    <string name="recipe_list_details">%1$d min · tens %2$d de %3$d</string>
+    <string name="label_best_today">MELHOR ESCOLHA HOJE</string>
+    <string name="label_have_home">Tens em casa</string>
+    <string name="recipe_have_count">%1$d de %2$d ingredientes</string>
+    <string name="recipe_saves_expiring">Salva %1$d a expirar</string>
+    <string name="recipes_also">Também podes fazer</string>
     <string name="recipes_empty">Ainda não há receitas.</string>
+    <string name="recipes_empty_official">Ainda não há receitas oficiais.</string>
+    <string name="recipes_empty_community">Ainda não há receitas da comunidade.</string>
+    <string name="recipes_empty_mine">Ainda não partilhaste receitas.</string>
     <string name="msg_recipes_error">Não foi possível carregar as receitas.</string>
     <string name="msg_recipe_not_found">Receita não encontrada.</string>
     <string name="action_share_recipe">Partilhar receita</string>

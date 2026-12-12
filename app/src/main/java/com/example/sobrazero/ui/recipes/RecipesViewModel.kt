@@ -10,10 +10,13 @@ import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.data.repository.PantryRepository
 import com.example.sobrazero.data.repository.RecipeRepository
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import kotlin.random.Random
 
 class RecipesViewModel(application: Application) : AndroidViewModel(application) {
     private val recipeRepository = RecipeRepository()
     private val pantryRepository = PantryRepository(application)
+    private val officialAuthorId = "sobrazero"
 
     val pantryItems: LiveData<List<PantryItem>> = pantryRepository.getAll()
 
@@ -41,5 +44,69 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
             }
             _isLoading.value = false
         }
+    }
+
+    fun suggestions(recipes: List<Recipe>, items: List<PantryItem>): List<Recipe> {
+        val pantryKeys = RecipeMatcher.pantryKeys(items)
+
+        val withPantry = mutableListOf<Recipe>()
+        val others = mutableListOf<Recipe>()
+        for (recipe in recipes) {
+            if (RecipeMatcher.countHave(recipe, pantryKeys) > 0) {
+                withPantry.add(recipe)
+            } else {
+                others.add(recipe)
+            }
+        }
+
+        val sorted = withPantry.sortedWith(
+            compareByDescending<Recipe> { RecipeMatcher.countExpiring(it, items) }
+                .thenByDescending { haveShare(it, pantryKeys) }
+                .thenBy { it.timeMinutes }
+        )
+
+        val shuffled = others.shuffled(Random(LocalDate.now().toEpochDay()))
+
+        return sorted + shuffled
+    }
+
+    fun official(recipes: List<Recipe>): List<Recipe> {
+        val result = mutableListOf<Recipe>()
+        for (recipe in recipes) {
+            if (recipe.authorId == officialAuthorId) {
+                result.add(recipe)
+            }
+        }
+        return result
+    }
+
+    fun community(recipes: List<Recipe>): List<Recipe> {
+        val userId = recipeRepository.currentUserId()
+        val result = mutableListOf<Recipe>()
+        for (recipe in recipes) {
+            if (recipe.authorId != officialAuthorId && recipe.authorId != userId) {
+                result.add(recipe)
+            }
+        }
+        return result
+    }
+
+    fun mine(recipes: List<Recipe>): List<Recipe> {
+        val userId = recipeRepository.currentUserId()
+        val result = mutableListOf<Recipe>()
+        for (recipe in recipes) {
+            if (recipe.authorId == userId) {
+                result.add(recipe)
+            }
+        }
+        return result
+    }
+
+    private fun haveShare(recipe: Recipe, pantryKeys: Set<String>): Double {
+        val total = RecipeMatcher.countKnown(recipe)
+        if (total == 0) {
+            return 0.0
+        }
+        return RecipeMatcher.countHave(recipe, pantryKeys).toDouble() / total
     }
 }
