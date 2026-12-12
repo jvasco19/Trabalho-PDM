@@ -2,12 +2,15 @@ package com.example.sobrazero.ui.home
 
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.MainActivity
 import com.example.sobrazero.R
+import com.example.sobrazero.data.model.Recipe
 import com.example.sobrazero.data.repository.AuthRepository
 import com.example.sobrazero.databinding.FragmentHomeBinding
 import com.example.sobrazero.ui.recipes.RecipeImage
@@ -101,6 +104,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         RecipeImage.show(recipe.image, binding.ivTodayImage, binding.ivTodayIcon)
         binding.tvTodayTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
         binding.tvTodayName.text = recipe.title
+        showLike(binding.ivTodayLike, binding.tvTodayLikes, recipe)
+        binding.btnTodayLike.setOnClickListener {
+            viewModel.toggleLike(recipe)
+        }
         if (saves > 0) {
             binding.tvTodayInfo.text = getString(R.string.home_today_expiring, saves, have, total)
             binding.todayDot.isVisible = true
@@ -117,6 +124,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         binding.tvTodayTitle.isVisible = true
         binding.todayCard.isVisible = true
+    }
+
+    private fun showLike(icon: ImageView, count: TextView, recipe: Recipe) {
+        if (viewModel.isLiked(recipe)) {
+            icon.setImageResource(R.drawable.ic_heart_filled)
+        } else {
+            icon.setImageResource(R.drawable.ic_heart_outline)
+        }
+        count.text = recipe.likedBy.size.toString()
     }
 
     private fun showHeader(binding: FragmentHomeBinding) {

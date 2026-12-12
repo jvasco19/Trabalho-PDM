@@ -88,4 +88,33 @@ class RecipesViewModel(application: Application) : AndroidViewModel(application)
         }
         return result
     }
+
+    fun isLiked(recipe: Recipe): Boolean {
+        return recipe.likedBy.contains(recipeRepository.currentUserId())
+    }
+
+    fun toggleLike(recipe: Recipe) {
+        val userId = recipeRepository.currentUserId()
+
+        val newLikes = mutableListOf<String>()
+        for (id in recipe.likedBy) {
+            if (id != userId) {
+                newLikes.add(id)
+            }
+        }
+        if (!isLiked(recipe)) {
+            newLikes.add(userId)
+        }
+        recipeRepository.setLikes(recipe.id, newLikes)
+
+        val newList = mutableListOf<Recipe>()
+        for (item in _recipes.value ?: emptyList()) {
+            if (item.id == recipe.id) {
+                newList.add(item.copy(likedBy = newLikes))
+            } else {
+                newList.add(item)
+            }
+        }
+        _recipes.value = newList
+    }
 }
