@@ -94,6 +94,11 @@
     <string name="placeholder_new_password">Cria uma palavra-passe</string>
     <string name="placeholder_confirm_password">Repete a palavra-passe</string>
     <string name="action_forgot_password">Esqueci-me da palavra-passe</string>
+    <string name="reset_title">Recuperar palavra-passe</string>
+    <string name="reset_text">Escreve o email da tua conta. Vamos enviar um link para criares uma palavra-passe nova.</string>
+    <string name="action_send">Enviar</string>
+    <string name="msg_reset_sent">Se existir uma conta com este email, vais receber um link para criar uma palavra-passe nova.</string>
+    <string name="msg_email_empty">Escreve o teu email.</string>
     <string name="login_no_account">Ainda não tens conta? <b>Criar conta</b></string>
     <string name="register_has_account">Já tens conta? <b>Entrar</b></string>
     <string name="rule_min_length">8 caracteres</string>

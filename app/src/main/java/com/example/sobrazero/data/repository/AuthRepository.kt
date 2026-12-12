@@ -58,6 +58,17 @@ class AuthRepository {
         }
     }
 
+    suspend fun sendPasswordReset(email: String): AuthStatus {
+        try {
+            auth.sendPasswordResetEmail(email.trim()).await()
+            return AuthStatus.SUCCESS
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return toStatus(e)
+        }
+    }
+
     suspend fun changeName(name: String): AuthStatus {
         val user = auth.currentUser
         if (user == null) {

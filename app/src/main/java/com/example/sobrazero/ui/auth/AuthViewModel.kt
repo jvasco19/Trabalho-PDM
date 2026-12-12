@@ -20,6 +20,9 @@ class AuthViewModel : ViewModel() {
     private val _status = MutableLiveData<AuthStatus?>(null)
     val status: LiveData<AuthStatus?> = _status
 
+    private val _resetStatus = MutableLiveData<AuthStatus?>(null)
+    val resetStatus: LiveData<AuthStatus?> = _resetStatus
+
     fun login(email: String, password: String) {
         if (_isLoading.value == true) return
 
@@ -38,6 +41,20 @@ class AuthViewModel : ViewModel() {
             _status.value = repository.register(name, email, password)
             _isLoading.value = false
         }
+    }
+
+    fun sendPasswordReset(email: String) {
+        if (email.isBlank() || _isLoading.value == true) return
+
+        _isLoading.value = true
+        viewModelScope.launch {
+            _resetStatus.value = repository.sendPasswordReset(email)
+            _isLoading.value = false
+        }
+    }
+
+    fun clearResetStatus() {
+        _resetStatus.value = null
     }
 
     // Regras da palavra-passe
