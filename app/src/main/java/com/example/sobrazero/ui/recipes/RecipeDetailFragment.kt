@@ -77,12 +77,7 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
 
         binding.tvDetailTitle.text = recipe.title
 
-        if (viewModel.isLiked(recipe)) {
-            binding.ivLike.setImageResource(R.drawable.ic_heart_filled)
-        } else {
-            binding.ivLike.setImageResource(R.drawable.ic_heart_outline)
-        }
-        binding.tvLikes.text = recipe.likedBy.size.toString()
+        showLike(binding.ivLike, binding.tvLikes, recipe, viewModel.isLiked(recipe))
 
         if (recipe.description.isBlank()) {
             binding.tvDescription.visibility = View.GONE

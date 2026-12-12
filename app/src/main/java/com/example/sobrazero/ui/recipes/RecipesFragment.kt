@@ -3,8 +3,6 @@ package com.example.sobrazero.ui.recipes
 import android.os.Bundle
 import android.view.View
 import android.view.animation.PathInterpolator
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -157,7 +155,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
 
         RecipeImage.show(recipe.image, card.ivBestImage, card.ivBestIcon)
         card.tvBestName.text = recipe.title
-        showLike(card.ivBestLike, card.tvBestLikes, recipe)
+        showLike(card.ivBestLike, card.tvBestLikes, recipe, viewModel.isLiked(recipe))
         card.btnBestLike.setOnClickListener {
             viewModel.toggleLike(recipe)
         }
@@ -188,7 +186,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
 
         RecipeImage.show(recipe.image, row.ivRecipeImage, row.ivRecipeIcon)
         row.tvRecipeName.text = recipe.title
-        showLike(row.ivRecipeLike, row.tvRecipeLikes, recipe)
+        showLike(row.ivRecipeLike, row.tvRecipeLikes, recipe, viewModel.isLiked(recipe))
         row.btnRecipeLike.setOnClickListener {
             viewModel.toggleLike(recipe)
         }
@@ -261,15 +259,6 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         val args = Bundle()
         args.putString("recipeId", recipe.id)
         findNavController().navigate(R.id.action_recipes_to_detail, args)
-    }
-
-    private fun showLike(icon: ImageView, count: TextView, recipe: Recipe) {
-        if (viewModel.isLiked(recipe)) {
-            icon.setImageResource(R.drawable.ic_heart_filled)
-        } else {
-            icon.setImageResource(R.drawable.ic_heart_outline)
-        }
-        count.text = recipe.likedBy.size.toString()
     }
 
     private fun slideUp(view: View, delay: Long) {
