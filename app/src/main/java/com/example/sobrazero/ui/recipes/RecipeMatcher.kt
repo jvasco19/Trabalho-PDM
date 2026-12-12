@@ -15,7 +15,7 @@ object RecipeMatcher {
         val keys = mutableSetOf<String>()
         for (item in items){
             val key = item.ingredientKey
-            if (key != null)
+            if (key != null && item.daysLeft() >= 0)
                 keys.add(key)
         }
         return keys

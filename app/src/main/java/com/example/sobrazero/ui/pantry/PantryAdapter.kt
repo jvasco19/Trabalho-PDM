@@ -119,7 +119,14 @@ class PantryAdapter(
 
         var textColor = R.color.sz_green_text
         var backgroundColor = R.color.sz_green_light
-        if (days <= 2) {
+        var nameColor = R.color.sz_text
+        var detailsColor = R.color.sz_text_secondary
+        if (days < 0) {
+            textColor = R.color.sz_hint
+            backgroundColor = R.color.sz_divider
+            nameColor = R.color.sz_hint
+            detailsColor = R.color.sz_hint
+        } else if (days <= 2) {
             textColor = R.color.sz_red
             backgroundColor = R.color.sz_red_light
         } else if (days <= 7) {
@@ -131,6 +138,8 @@ class PantryAdapter(
         binding.tvDay.setTextColor(context.getColor(textColor))
         binding.tvMonth.setTextColor(context.getColor(textColor))
         binding.tvDaysLeft.setTextColor(context.getColor(textColor))
+        binding.tvName.setTextColor(context.getColor(nameColor))
+        binding.tvDetails.setTextColor(context.getColor(detailsColor))
     }
 
     private fun detailsText(item: PantryItem): String {
