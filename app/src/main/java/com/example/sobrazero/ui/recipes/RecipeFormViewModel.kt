@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.example.sobrazero.R
 import com.example.sobrazero.data.local.RecipeSettings
 import com.example.sobrazero.data.model.IngredientList
 import com.example.sobrazero.data.model.Recipe
@@ -12,12 +13,17 @@ import com.example.sobrazero.data.model.RecipeIngredient
 import com.example.sobrazero.data.repository.RecipeRepository
 import kotlinx.coroutines.launch
 
+data class IngredientRow(
+    val name: String = "",
+    val amount: String = ""
+)
+
 class RecipeFormViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = RecipeRepository()
 
-    private val _ingredients = MutableLiveData<List<RecipeIngredient>>(emptyList())
-    val ingredients: LiveData<List<RecipeIngredient>> = _ingredients
+    private val _ingredients = MutableLiveData(listOf(IngredientRow()))
+    val ingredients: LiveData<List<IngredientRow>> = _ingredients
 
     private val _steps = MutableLiveData<List<String>>(emptyList())
     val steps: LiveData<List<String>> = _steps
@@ -52,7 +58,11 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
             val recipe = repository.getById(id)
             if (recipe != null) {
                 editingRecipe = recipe
-                _ingredients.value = recipe.ingredients
+                val rows = mutableListOf<IngredientRow>()
+                for (ingredient in recipe.ingredients) {
+                    rows.add(IngredientRow(nameOf(ingredient.key), ingredient.amount))
+                }
+                _ingredients.value = rows
                 _steps.value = recipe.steps
                 _image.value = recipe.image
                 _time.value = recipe.timeMinutes
@@ -92,30 +102,53 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
         _servings.value = number
     }
 
-    fun addIngredient(key: String, amount: String): Boolean {
-        if (IngredientList.findByKey(key) == null)
-            return false
-
-        val current = _ingredients.value ?: emptyList()
-        for (ingredient in current) {
-            if (ingredient.key == key)
-                return false
-        }
-
-        val newList = current.toMutableList()
-        newList.add(RecipeIngredient(key, amount.trim()))
+    fun addIngredient() {
+        val newList = (_ingredients.value ?: emptyList()).toMutableList()
+        newList.add(IngredientRow())
         _ingredients.value = newList
-        return true
     }
 
-    fun removeIngredient(key: String){
-        val current = _ingredients.value ?: emptyList()
-        val newList = mutableListOf<RecipeIngredient>()
-        for (ingredient in current) {
-            if (ingredient.key != key)
-                newList.add(ingredient)
-        }
+    fun changeName(position: Int, name: String) {
+        val newList = (_ingredients.value ?: emptyList()).toMutableList()
+        if (position < 0 || position >= newList.size)
+            return
+
+        newList[position] = newList[position].copy(name = name)
         _ingredients.value = newList
+    }
+
+    fun changeAmount(position: Int, amount: String) {
+        val newList = (_ingredients.value ?: emptyList()).toMutableList()
+        if (position < 0 || position >= newList.size)
+            return
+
+        newList[position] = newList[position].copy(amount = amount)
+        _ingredients.value = newList
+    }
+
+    fun removeIngredient(position: Int) {
+        val newList = (_ingredients.value ?: emptyList()).toMutableList()
+        if (position < 0 || position >= newList.size)
+            return
+
+        newList.removeAt(position)
+        _ingredients.value = newList
+    }
+
+    fun ingredientsError(): Int? {
+        val keys = mutableListOf<String>()
+        for (row in _ingredients.value ?: emptyList()) {
+            if (row.name.isBlank())
+                continue
+
+            val key = keyOf(row.name)
+            if (key.isEmpty())
+                return R.string.msg_ingredient_unknown
+            if (keys.contains(key))
+                return R.string.msg_ingredient_repeated
+            keys.add(key)
+        }
+        return null
     }
 
     fun addStep(text: String): Boolean {
@@ -140,16 +173,16 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun canSave(title: String): Boolean {
-        val ingredients = _ingredients.value ?: emptyList()
+        val ingredients = recipeIngredients()
         val steps = _steps.value ?: emptyList()
         return title.isNotBlank() && ingredients.isNotEmpty() && steps.isNotEmpty()
     }
 
     fun save(title: String, description: String) {
-        if (!canSave(title))
+        if (!canSave(title) || ingredientsError() != null)
             return
 
-        val ingredients = _ingredients.value ?: emptyList()
+        val ingredients = recipeIngredients()
         val steps = _steps.value ?: emptyList()
         val image = _image.value ?: ""
         val time = _time.value ?: 30
@@ -183,5 +216,29 @@ class RecipeFormViewModel(application: Application) : AndroidViewModel(applicati
             repository.update(changed)
         }
         _saved.value = true
+    }
+
+    private fun recipeIngredients(): List<RecipeIngredient> {
+        val result = mutableListOf<RecipeIngredient>()
+        for (row in _ingredients.value ?: emptyList()) {
+            if (row.name.isNotBlank())
+                result.add(RecipeIngredient(keyOf(row.name), row.amount.trim()))
+        }
+        return result
+    }
+
+    private fun keyOf(name: String): String {
+        for (ingredient in IngredientList.all) {
+            if (getApplication<Application>().getString(ingredient.nameRes).equals(name.trim(), ignoreCase = true))
+                return ingredient.key
+        }
+        return ""
+    }
+
+    private fun nameOf(key: String): String {
+        val ingredient = IngredientList.findByKey(key)
+        if (ingredient == null)
+            return ""
+        return getApplication<Application>().getString(ingredient.nameRes)
     }
 }

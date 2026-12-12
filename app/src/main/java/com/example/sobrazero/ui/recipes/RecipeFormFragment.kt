@@ -14,7 +14,6 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.sobrazero.R
 import com.example.sobrazero.data.model.IngredientList
-import com.example.sobrazero.data.model.RecipeIngredient
 import com.example.sobrazero.databinding.FragmentRecipeFormBinding
 import com.example.sobrazero.databinding.ItemRecipeFormIngredientBinding
 import com.example.sobrazero.databinding.ItemRecipeFormStepBinding
@@ -47,13 +46,6 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentRecipeFormBinding.bind(view)
 
-        val names = mutableListOf<String>()
-        for (ingredient in IngredientList.all) {
-            names.add(getString(ingredient.nameRes))
-        }
-        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names)
-        binding.dropdownIngredient.setAdapter(adapter)
-
         slideUp(binding.content)
 
         var recipeId = ""
@@ -65,6 +57,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
             editing = true
             binding.tvTitle.text = getString(R.string.screen_edit_recipe)
             binding.btnSave.text = getString(R.string.action_save_changes)
+            binding.btnSave.setIconResource(R.drawable.ic_check)
             viewModel.load(recipeId)
         }
 
@@ -100,7 +93,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
 
         binding.btnAddIngredient.setOnClickListener {
-            addIngredient(binding)
+            viewModel.addIngredient()
         }
 
         binding.btnAddStep.setOnClickListener {
@@ -115,14 +108,21 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         }
 
         binding.btnSave.setOnClickListener {
-            viewModel.save(
-                binding.etTitle.text.toString(),
-                binding.etDescription.text.toString()
-            )
+            val error = viewModel.ingredientsError()
+            if (error != null) {
+                Toast.makeText(requireContext(), error, Toast.LENGTH_SHORT).show()
+            } else {
+                viewModel.save(
+                    binding.etTitle.text.toString(),
+                    binding.etDescription.text.toString()
+                )
+            }
         }
 
         viewModel.ingredients.observe(viewLifecycleOwner) { ingredients ->
-            showIngredients(binding, ingredients)
+            if (ingredients.size != binding.listIngredients.childCount) {
+                showIngredients(binding, ingredients)
+            }
             updateSaveButton(binding)
         }
 
@@ -151,6 +151,7 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
                 servings = recipe.servings
                 showTime(binding)
                 showServings(binding)
+                showIngredients(binding, viewModel.ingredients.value ?: emptyList())
                 viewModel.clearRecipeToFill()
             }
         }
@@ -184,41 +185,29 @@ class RecipeFormFragment : Fragment(R.layout.fragment_recipe_form) {
         binding.tvServings.text = servings.toString()
     }
 
-    private fun addIngredient(binding: FragmentRecipeFormBinding) {
-        val typed = binding.dropdownIngredient.text.toString().trim()
-
-        var key = ""
+    private fun showIngredients(binding: FragmentRecipeFormBinding, ingredients: List<IngredientRow>) {
+        val names = mutableListOf<String>()
         for (ingredient in IngredientList.all) {
-            if (getString(ingredient.nameRes).equals(typed, ignoreCase = true)) {
-                key = ingredient.key
-            }
-        }
-        if (key.isEmpty()) {
-            Toast.makeText(requireContext(), R.string.msg_ingredient_unknown, Toast.LENGTH_SHORT).show()
-            return
+            names.add(getString(ingredient.nameRes))
         }
 
-        val added = viewModel.addIngredient(key, binding.etAmount.text.toString())
-        if (added) {
-            binding.dropdownIngredient.setText("")
-            binding.etAmount.setText("")
-        } else {
-            Toast.makeText(requireContext(), R.string.msg_ingredient_repeated, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun showIngredients(binding: FragmentRecipeFormBinding, ingredients: List<RecipeIngredient>) {
         binding.listIngredients.removeAllViews()
-        for (ingredient in ingredients) {
+        for (i in ingredients.indices) {
             val row = ItemRecipeFormIngredientBinding.inflate(layoutInflater, binding.listIngredients, false)
 
-            val listIngredient = IngredientList.findByKey(ingredient.key)
-            if (listIngredient != null) {
-                row.tvName.text = getString(listIngredient.nameRes)
+            row.tvName.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, names))
+            row.tvName.setText(ingredients[i].name, false)
+            row.tvName.doAfterTextChanged { text ->
+                viewModel.changeName(i, text.toString())
             }
-            row.tvAmount.text = ingredient.amount
+
+            row.tvAmount.setText(ingredients[i].amount)
+            row.tvAmount.doAfterTextChanged { text ->
+                viewModel.changeAmount(i, text.toString())
+            }
+
             row.btnRemove.setOnClickListener {
-                viewModel.removeIngredient(ingredient.key)
+                viewModel.removeIngredient(i)
             }
 
             binding.listIngredients.addView(row.root)

@@ -13,27 +13,37 @@
         android:paddingStart="16dp"
         android:paddingEnd="6dp">
 
-        <TextView
+        <AutoCompleteTextView
             android:id="@+id/tvName"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:layout_weight="1"
-            android:ellipsize="end"
+            android:background="@null"
+            android:completionThreshold="1"
+            android:hint="@string/hint_ingredient"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
             android:maxLines="1"
+            android:padding="0dp"
+            android:popupBackground="@drawable/bg_form"
+            android:saveEnabled="false"
             android:textColor="@color/sz_text"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <TextView
+        <EditText
             android:id="@+id/tvAmount"
-            android:layout_width="wrap_content"
+            android:layout_width="96dp"
             android:layout_height="36dp"
             android:layout_marginStart="10dp"
             android:background="@drawable/bg_pill_soft"
             android:gravity="center"
+            android:hint="@string/hint_amount"
+            android:importantForAutofill="no"
+            android:inputType="text"
             android:maxLines="1"
-            android:minWidth="96dp"
             android:paddingHorizontal="10dp"
+            android:saveEnabled="false"
             android:textColor="@color/sz_text"
             android:textSize="14sp"
             android:textStyle="bold" />

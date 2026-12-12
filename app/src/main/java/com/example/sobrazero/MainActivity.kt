@@ -92,7 +92,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnAdd.setOnClickListener {
-            onAddClicked()
+            openFromAddButton(R.id.addProductFragment)
         }
 
         // sempre que o ecrã muda, atualiza a barra
@@ -135,26 +135,6 @@ class MainActivity : AppCompatActivity() {
             .setLaunchSingleTop(true)
             .build()
         navController.navigate(destinationId, null, options)
-    }
-
-    // Botão "+": abre a câmara, ou o registo manual se o utilizador já recusou a câmara
-    private fun onAddClicked() {
-        val permission = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-        var hasPermission = false
-        if (permission == PackageManager.PERMISSION_GRANTED) {
-            hasPermission = true
-        }
-
-        // mesmo ficheiro e chave que o ScannerFragment usa para guardar a recusa
-        val prefs = getSharedPreferences("sobrazero_prefs", MODE_PRIVATE)
-        val wasDenied = prefs.getBoolean("camera_denied", false)
-
-        if (!hasPermission && wasDenied) {
-            openFromAddButton(R.id.addProductFragment)
-        } else {
-            // tem permissão, ou ainda nunca se pediu (o scanner pede)
-            openFromAddButton(R.id.scannerFragment)
-        }
     }
 
     // abre um ecrã a subir de baixo (mesmas animações de antes)

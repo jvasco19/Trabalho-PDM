@@ -41,6 +41,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
 
     // Ingrediente do ultimo produto encontrado
     private var foundIngredientKey: String? = null
+    private var foundName = ""
 
     private var editingItem: PantryItem? = null
 
@@ -61,6 +62,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
             if (item != null){
                 editingItem = item
                 foundIngredientKey = item.ingredientKey
+                foundName = item.name
                 _expiryDate.value = item.expiryDate
                 _itemToFill.value = item
             }
@@ -92,6 +94,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
             val result = productRepository.findByBarcode(barcode.trim())
             if (result.product != null) {
                 foundIngredientKey = result.product.ingredientKey
+                foundName = result.product.name
                 if (lockWhenFound) {
                     _isLocked.value = true
                 }
@@ -172,7 +175,7 @@ class AddProductViewModel(application: Application) : AndroidViewModel(applicati
 
     private fun ingredientKeyFor(name: String): String? {
         val key = foundIngredientKey
-        if (key != null)
+        if (key != null && name.trim() == foundName)
             return key
 
         return IngredientList.suggestKey(emptyList(), name)

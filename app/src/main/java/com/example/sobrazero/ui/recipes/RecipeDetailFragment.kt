@@ -73,23 +73,11 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
         val items = viewModel.pantryItems.value ?: emptyList()
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
-        // foto da receita só aparece se a receita tiver uma
-        val bitmap = RecipeImage.toBitmap(recipe.image)
-        if (bitmap == null) {
-            binding.ivRecipeImage.visibility = View.GONE
-        } else {
-            binding.ivRecipeImage.setImageBitmap(bitmap)
-            binding.ivRecipeImage.visibility = View.VISIBLE
-        }
+        RecipeImage.show(recipe.image, binding.ivRecipeImage, binding.ivRecipeIcon)
 
         binding.tvDetailTitle.text = recipe.title
 
-        if (viewModel.isLiked(recipe)) {
-            binding.ivLike.setImageResource(R.drawable.ic_heart_filled)
-        } else {
-            binding.ivLike.setImageResource(R.drawable.ic_heart_outline)
-        }
-        binding.tvLikes.text = recipe.likedBy.size.toString()
+        showLike(binding.ivLike, binding.tvLikes, recipe, viewModel.isLiked(recipe))
 
         if (recipe.description.isBlank()) {
             binding.tvDescription.visibility = View.GONE
@@ -120,7 +108,11 @@ class RecipeDetailFragment : Fragment(R.layout.fragment_recipe_detail) {
 
             val row = ItemRecipeDetailIngredientBinding.inflate(layoutInflater, binding.listIngredients, false)
             row.tvName.text = getString(listIngredient.nameRes)
-            row.tvAmount.text = ingredient.amount
+            if (ingredient.amount.isBlank()) {
+                row.tvAmount.text = getString(R.string.recipe_no_amount)
+            } else {
+                row.tvAmount.text = ingredient.amount
+            }
 
             if (RecipeMatcher.isExpiring(ingredient.key, items)) {
                 showTag(row, R.string.tag_expiring, R.color.sz_red, R.color.sz_red_light, R.color.sz_red)

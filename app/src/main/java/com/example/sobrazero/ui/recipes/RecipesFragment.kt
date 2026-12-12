@@ -23,6 +23,8 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private val viewModel: RecipesViewModel by viewModels()
 
     private var contentShown = false
+    private var shownCount = 0
+    private var emptyMessage = R.string.recipes_empty
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -38,7 +40,7 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             findNavController().navigate(R.id.action_recipes_to_form)
         }
 
-        selectFilter(binding, binding.filterSuggestions)
+        binding.filterSuggestions.isSelected = true
 
         binding.filterSuggestions.setOnClickListener {
             selectFilter(binding, binding.filterSuggestions)
@@ -69,11 +71,11 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) {
-            updateScreen(binding)
+            updateStatus(binding)
         }
 
         viewModel.hasError.observe(viewLifecycleOwner) {
-            updateScreen(binding)
+            updateStatus(binding)
         }
     }
 
@@ -94,7 +96,6 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun updateScreen(binding: FragmentRecipesBinding) {
         val recipes = viewModel.recipes.value ?: emptyList()
         val items = viewModel.pantryItems.value ?: emptyList()
-        val loading = viewModel.isLoading.value == true
 
         val pantryKeys = RecipeMatcher.pantryKeys(items)
 
@@ -103,10 +104,10 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
         binding.tvAlsoTitle.isVisible = false
 
         var shown = recipes
-        var emptyMessage = R.string.recipes_empty
+        emptyMessage = R.string.recipes_empty
 
         if (binding.filterSuggestions.isSelected) {
-            shown = viewModel.suggestions(recipes, items)
+            shown = RecipeMatcher.suggestions(recipes, items)
             if (shown.isNotEmpty()) {
                 showBestRecipe(binding, shown[0], items, pantryKeys)
             }
@@ -136,9 +137,17 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
             }
         }
 
+        shownCount = shown.size
+        updateStatus(binding)
+    }
+
+    private fun updateStatus(binding: FragmentRecipesBinding) {
+        val recipes = viewModel.recipes.value ?: emptyList()
+        val loading = viewModel.isLoading.value == true
+
         binding.progress.isVisible = loading && recipes.isEmpty()
 
-        if (shown.isEmpty() && !loading) {
+        if (shownCount == 0 && !loading) {
             if (viewModel.hasError.value == true) {
                 binding.tvEmpty.text = getString(R.string.msg_recipes_error)
             } else {
@@ -153,7 +162,12 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun showBestRecipe(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>) {
         val card = binding.bestCard
 
+        RecipeImage.show(recipe.image, card.ivBestImage, card.ivBestIcon)
         card.tvBestName.text = recipe.title
+        showLike(card.ivBestLike, card.tvBestLikes, recipe, viewModel.isLiked(recipe))
+        card.btnBestLike.setOnClickListener {
+            viewModel.toggleLike(recipe)
+        }
         card.tvBestTime.text = getString(R.string.recipe_time_value, recipe.timeMinutes)
 
         val saves = RecipeMatcher.countExpiring(recipe, items)
@@ -179,7 +193,12 @@ class RecipesFragment : Fragment(R.layout.fragment_recipes) {
     private fun addRecipeRow(binding: FragmentRecipesBinding, recipe: Recipe, items: List<PantryItem>, pantryKeys: Set<String>, showAuthor: Boolean, showMenu: Boolean) {
         val row = ItemRecipeBinding.inflate(layoutInflater, binding.recipeList, false)
 
+        RecipeImage.show(recipe.image, row.ivRecipeImage, row.ivRecipeIcon)
         row.tvRecipeName.text = recipe.title
+        showLike(row.ivRecipeLike, row.tvRecipeLikes, recipe, viewModel.isLiked(recipe))
+        row.btnRecipeLike.setOnClickListener {
+            viewModel.toggleLike(recipe)
+        }
         val have = RecipeMatcher.countHave(recipe, pantryKeys)
         val total = RecipeMatcher.countKnown(recipe)
         row.tvRecipeDetails.text = getString(R.string.recipe_list_details, recipe.timeMinutes, have, total)

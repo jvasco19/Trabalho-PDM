@@ -43,7 +43,7 @@ class RecipeDetailViewModel(application: Application) : AndroidViewModel(applica
 
     // true se quem tem a sessão iniciada já gostou da receita
     fun isLiked(recipe: Recipe): Boolean {
-        return recipe.likedBy.contains(recipeRepository.currentUserId())
+        return recipeRepository.isLiked(recipe)
     }
 
     fun toggleLike() {
@@ -51,20 +51,6 @@ class RecipeDetailViewModel(application: Application) : AndroidViewModel(applica
         if (recipe == null)
             return
 
-        val userId = recipeRepository.currentUserId()
-
-        val newList = mutableListOf<String>()
-        for (id in recipe.likedBy) {
-            if (id != userId) {
-                newList.add(id)
-            }
-        }
-
-        if (!isLiked(recipe)) {
-            newList.add(userId)
-        }
-
-        _recipe.value = recipe.copy(likedBy = newList)
-        recipeRepository.setLikes(recipe.id, newList)
+        _recipe.value = recipeRepository.toggleLike(recipe)
     }
 }

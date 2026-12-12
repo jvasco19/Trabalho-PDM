@@ -1,6 +1,7 @@
 package com.example.sobrazero.data.repository
 
 import com.example.sobrazero.data.model.Recipe
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.toObjects
@@ -87,8 +88,19 @@ class RecipeRepository {
         recipes.document(id).delete()
     }
 
-    fun setLikes(recipeId: String, likedBy: List<String>) {
-        recipes.document(recipeId).update("likedBy", likedBy)
+    fun isLiked(recipe: Recipe): Boolean {
+        return recipe.likedBy.contains(currentUserId())
+    }
+
+    fun toggleLike(recipe: Recipe): Recipe {
+        val userId = currentUserId()
+        val document = recipes.document(recipe.id)
+        if (isLiked(recipe)) {
+            document.update("likedBy", FieldValue.arrayRemove(userId))
+            return recipe.copy(likedBy = recipe.likedBy - userId)
+        }
+        document.update("likedBy", FieldValue.arrayUnion(userId))
+        return recipe.copy(likedBy = recipe.likedBy + userId)
     }
 
     suspend fun setMyRecipesShared(shared: Boolean) {
